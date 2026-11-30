@@ -11,9 +11,9 @@ import matplotlib.pyplot as plt
 
 
 LESSON = Path(__file__).with_name("第一课 数集.html")
-GREEN = "#08715c"
-INK = "#19352e"
-PAPER = "#f4f7ef"
+ACCENT = "#a64f38"
+INK = "#302c28"
+PAPER = "#f4efe6"
 
 
 def number_lines(rows):
@@ -24,24 +24,24 @@ def number_lines(rows):
         ax.set(xlim=(-1.65, 3.65), ylim=(-0.6, 0.78))
         ax.axis("off")
         ax.text(-1.62, 0.54, formula, va="center", color=INK, fontsize=14)
-        ax.annotate("", (3.6, 0), (-1.6, 0), zorder=0, arrowprops=dict(arrowstyle="->", color="#829487"))
+        ax.annotate("", (3.6, 0), (-1.6, 0), zorder=0, arrowprops=dict(arrowstyle="->", color="#958575"))
         if left is None and right is None:
             # The integer set consists of individual points, extending in both directions.
             for x in range(-1, 4):
-                ax.plot(x, 0, "o", color=GREEN)
-                ax.text(x, -0.16, str(x), ha="center", va="top")
+                ax.plot(x, 0, "o", color=ACCENT)
+                ax.text(x, -0.16, str(x), ha="center", va="top", color=INK)
             for x in (-1.48, 3.42):
-                ax.text(x, 0.04, "…", color=GREEN, ha="center", va="center")
+                ax.text(x, 0.04, "…", color=ACCENT, ha="center", va="center")
             continue
         start = -1.5 if left is None else left
         stop = 3.48 if right is None else right
-        ax.plot([start, stop], [0, 0], color=GREEN, lw=3, solid_capstyle="butt")
+        ax.plot([start, stop], [0, 0], color=ACCENT, lw=3, solid_capstyle="butt")
         for value, included in ((left, closed_left), (right, closed_right)):
             if value is not None:
-                ax.plot(value, 0, "o", ms=8, mec=GREEN, mew=1.7, mfc=GREEN if included else PAPER)
-                ax.text(value, -0.16, str(value), ha="center", va="top")
+                ax.plot(value, 0, "o", ms=8, mec=ACCENT, mew=1.7, mfc=ACCENT if included else PAPER)
+                ax.text(value, -0.16, str(value), ha="center", va="top", color=INK)
         if left is None or right is None:
-            ax.plot(start if left is None else stop, 0, "<" if left is None else ">", color=GREEN)
+            ax.plot(start if left is None else stop, 0, "<" if left is None else ">", color=ACCENT)
     stream = io.BytesIO()
     fig.savefig(stream, format="svg", facecolor=PAPER, metadata={"Date": None})
     plt.close(fig)
