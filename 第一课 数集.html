@@ -48,6 +48,7 @@ details p{margin:4px 0}
 summary,a{color:var(--accent)}
 footer{padding:16px 0 24px}
 @media(max-width:760px){main{grid-template-columns:1fr}header,main,footer{width:calc(100% - 28px)}.board{min-height:auto;padding:14px}.layer{padding-left:7px}.layer .layer{margin-left:4px}}
+.example-code{background:#f4efe6;border:1px solid #d6c8b8;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.6 Consolas,monospace}
 </style>
 </head>
 <body>
@@ -95,6 +96,22 @@ footer{padding:16px 0 24px}
 <figcaption class="caption"><strong>课堂例</strong>　(0, 1) 里的数都被 0 和 1 夹住，因此有界。整数集 ℤ 向两边无限延伸，因此无界。</figcaption></figure>
 <a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=1260">回看有界与无界板书 · 21:00</a>
 <details><summary>端点没取到，为什么也能作界？</summary><p>上界只需大于或等于集合里的每个数。所以 1 是 (0, 1) 的上界，2 也是。最大值还必须属于集合本身。</p></details>
+</section>
+<section id="programming" style="grid-column:1/-1">
+<h2>程序场景 · 接口延迟分桶</h2>
+<p>一次请求耗时正好 100 ms，该进哪个桶？假设监控按 [0, 100)、[100, 300)、[300, +∞) 统计。100 属于第二个桶，300 属于第三个。每个非负耗时恰好落入一个区间，统计时不会重复或遗漏。</p>
+<details><summary>看 Python 怎样处理端点</summary>
+<pre class="example-code"><code>def latency_bucket(ms):
+    if ms &lt; 0:
+        raise ValueError("耗时必须非负")
+    if ms &lt; 100:
+        return "[0, 100)"
+    if ms &lt; 300:
+        return "[100, 300)"
+    return "[300, +∞)"
+
+print([latency_bucket(ms) for ms in (99, 100, 300)])</code></pre>
+<p>第二个判断只写 <code>ms &lt; 300</code> 就够了。走到这一行时，前面的判断已经保证了 <code>ms ≥ 100</code>。</p></details>
 </section>
 </main>
 <footer><a href="https://www.bilibili.com/video/BV193JS62EPF/?p=1">回看原课《第一节1 数集》</a> · 22 分 28 秒　·　<a href="第二课 函数.html">第二课 · 函数 →</a></footer>

@@ -22,11 +22,12 @@ figure{padding:10px;background:var(--panel);border:1px solid var(--line);border-
 details{margin-top:10px}summary{cursor:pointer}details p{padding-left:14px;color:var(--muted)}
 footer{padding-block:20px 30px}footer a{margin-right:16px}
 @media(max-width:680px){header,main,footer{padding-inline:14px}.plots{grid-template-columns:1fr}figure{max-width:440px}th,td{padding:7px 5px}table{font-size:14px}.wide{min-width:510px}.time,td a{font-size:13px}}
+.example-code{background:#f4efe6;border:1px solid #d6c8b8;border-radius:8px;padding:12px 14px;overflow-x:auto;font:14px/1.6 Consolas,monospace}
 </style>
 </head>
 <body>
 <header><p>高等数学 / 宋浩老师 · P2 · 1 小时 40 分 51 秒</p><h1>第二课 · 函数</h1>
-<nav aria-label="本课目录"><a href="#definition">函数与定义域</a><a href="#pieces">分段函数</a><a href="#combine">运算与复合</a><a href="#inverse">反函数</a><a href="#properties">函数性质</a><a href="#trig">反三角函数</a><a href="#elementary">初等函数</a></nav></header>
+<nav aria-label="本课目录"><a href="#definition">函数与定义域</a><a href="#pieces">分段函数</a><a href="#combine">运算与复合</a><a href="#inverse">反函数</a><a href="#properties">函数性质</a><a href="#trig">反三角函数</a><a href="#elementary">初等函数</a><a href="#programming">程序场景</a></nav></header>
 <main>
 <section id="definition"><h2>什么决定一个函数？</h2>
 <p>从定义域 D 里取一个 x，按规则 f 得到唯一的 y。所有实际得到的 y 组成值域。判断两个函数是否相同，要看<strong>定义域和对应规则</strong>。<a class="time" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=678">板书 11:18</a></p>
@@ -90,6 +91,21 @@ footer{padding-block:20px 30px}footer a{margin-right:16px}
 </tbody></table>
 <p><strong>怎么组合？</strong> 本课用有限次四则运算和复合来构造初等函数。例如 sin(x²) + 2x + eˣ。<a class="time" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5929">98:49</a></p>
 <details><summary>写成分段形式，就一定不是初等函数吗？</summary><p>仍要看能否化成一个初等表达式。老师用 |x| 举例：它可以分段写，也可以统一写成 √(x²)，因此是初等函数。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=6037">100:37</a></p></details></section>
+<section id="programming">
+<h2>程序场景 · 点击画布时，鼠标点在原图哪里？</h2>
+<p>图片编辑器把原图放大 2 倍，再向右平移 40 像素。绘制时，原图横坐标 100 显示在画布的 240；点击 240 时，选区工具要找回原图的 100。这两个方向恰好是一对反函数。</p>
+<p class="math">绘制：x ↦ 2x + 40　　点击：u ↦ (u − 40)/2</p>
+<details><summary>看 Python 怎样把坐标还原</summary>
+<pre class="example-code"><code>def to_canvas(x):
+    return 2 * x + 40
+
+def to_image(u):
+    return (u - 40) / 2
+
+assert to_canvas(100) == 240
+assert to_image(240) == 100</code></pre>
+<p>撤销时顺序倒过来：先减平移量，再除以缩放倍数。若原图横坐标取 [0, 800)，它在画布上覆盖 [40, 1640)；点击这个区间以外，就落在图外。</p></details>
+</section>
 </main>
 <footer><a href="第一课 数集.html">← 第一课 · 数集</a><a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2">回看完整第二课 ↗</a><a href="第三课 数列的极限.html">第三课 · 数列的极限 →</a>回看时间定位到相应板书画面。</footer>
 </body>
