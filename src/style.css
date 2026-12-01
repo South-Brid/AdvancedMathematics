@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#302c28;--muted:#685e54;--accent:#a64f38;--paper:#faf8f3;--panel:#f4efe6;--line:#d6c8b8;--axis:#958575;--grid:#e8e0d5}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Inter","Microsoft YaHei",sans-serif}
+h1,h2,h3,.book-name,.cover-title{font-family:"STIX Two Text","Songti SC","SimSun",serif}
+.frame{width:min(1080px,calc(100% - 48px));margin:auto}
+a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.topbar{border-bottom:1px solid var(--line);background:#f6f2eb}
+.trail{display:flex;align-items:center;gap:16px;min-height:58px;color:var(--muted);font-size:14px}
+.trail a{text-decoration:none;color:var(--ink)}
+.brand{font-weight:700}.brand span{display:inline-grid;place-items:center;margin-right:5px;width:28px;height:28px;border-radius:5px;background:#a64f38;color:#fff4df;font:24px/1 Georgia}
+.page-title,.contents-title{display:flex;align-items:baseline;gap:18px}
+.page-title{margin:46px 0 22px}.page-title h1,.reader-title h1{font-size:clamp(38px,5vw,59px);font-weight:600;line-height:1.25;letter-spacing:-.04em;margin:0}
+.page-title span,.contents-title span,.muted,.chapter p,.timecode{color:var(--muted);font-size:14px}
+.shelf{padding:36px 38px 18px;background:linear-gradient(180deg,#f6f1e9,#ece1d2);border:1px solid #ddd1c2;border-bottom:10px solid #c7ac8d;border-radius:4px;box-shadow:0 7px 9px -8px #463021}
+.book{display:inline-block;text-decoration:none;color:var(--ink)}
+.cover{position:relative;isolation:isolate;width:202px;aspect-ratio:0.71;overflow:hidden;border-radius:3px 6px 5px 3px;background:linear-gradient(90deg,#864329,#a85137 5%,#95462f 7%,#ae5940 9%,#ae5940 86%,#a65139);color:#fff2d5;box-shadow:4px 2px 0 -1px #e4d5c0,6px 4px 0 -2px #bcaa91,6px 12px 20px -9px #66412b}
+.cover:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 2px,#ffffff09 2px 3px);pointer-events:none}
+.cover-title{position:absolute;top:18px;left:28px;font-size:52px;line-height:1.08;letter-spacing:.05em}
+.cover-author{position:absolute;bottom:15px;left:24px;font-size:12px;letter-spacing:.12em}
+.cover-art{position:absolute;right:-13%;top:34%;width:80%;height:52%;transform:rotate(-12deg);pointer-events:none}
+.cover-art i{position:absolute;inset:5% 24%;border:1px solid #f5ca98aa;border-radius:50%}
+.book-name{display:flex;align-items:center;justify-content:space-between;font-size:24px;font-weight:600;margin-top:18px}.book-name span{font-size:18px;color:var(--accent)}
+.book:hover .cover{filter:brightness(1.04)}
+.catalog{display:grid;grid-template-columns:230px minmax(0,1fr);gap:54px;margin:60px 0}.catalog .page-title{margin:0 0 22px}.catalog aside p{margin:16px 0}
+.contents-title{justify-content:space-between;border-bottom:2px solid var(--ink)}.contents-title h2{font-size:22px;margin:0 0 8px}
+.chapter{display:grid;align-items:center;gap:16px;grid-template-columns:3.2em 1fr auto auto;padding:19px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.chapter:hover h3{color:var(--accent)}.ordinal{color:var(--accent);font-size:14px}.chapter h3{margin:0;font-size:24px}.chapter p{margin:2px 0 0}.timecode{font-variant-numeric:tabular-nums}
+.reader-title{padding:26px 0 14px}.reader-title h1{margin:10px 0}.reader-title a{font-size:14px}
+.topics,.paging{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px}.topics{padding:12px 0;border-block:1px solid var(--line)}
+.paging{justify-content:space-between;padding:20px 0 40px}
+@media(max-width:700px){.frame{width:calc(100% - 28px)}.shelf{padding:24px}.page-title{margin:28px 0 15px}.catalog{grid-template-columns:1fr;gap:18px;margin:26px 0}.catalog aside{display:none}.chapter{grid-template-columns:2.8em 1fr auto;gap:8px}.chapter>span:last-child{display:none}.reader-title h1{font-size:35px}}

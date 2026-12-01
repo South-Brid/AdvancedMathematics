@@ -1,9 +1,7 @@
-"""运行本文件，重绘第二课 HTML 中的五幅函数图。"""
+"""用 Matplotlib 重新生成 Vue 课程使用的 SVG 图表。"""
 
-import base64
 import io
 from pathlib import Path
-import re
 
 import matplotlib
 matplotlib.use("Agg")
@@ -11,7 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 
-LESSON = Path(__file__).with_name("第二课 函数.html")
+PLOT_DIR = Path(__file__).resolve().parent / "src/assets/plots"
 PAPER, INK, CLAY, BROWN = "#f4efe6", "#302c28", "#a64f38", "#685342"
 
 
@@ -95,19 +93,14 @@ def encode(fig):
     image = io.BytesIO()
     fig.savefig(image, format="svg", facecolor=PAPER, metadata={"Date": None})
     plt.close(fig)
-    return base64.b64encode(image.getvalue()).decode("ascii")
+    return b"\n".join(line.rstrip() for line in image.getvalue().splitlines()) + b"\n"
 
 
 def main():
     matplotlib.rcParams["svg.hashsalt"] = "lesson-two"
-    html = LESSON.read_bytes().decode("utf-8")
-    for kind in ("sign", "absolute", "floor", "root", "log", "trig"):
-        pattern = rf'(<img data-plot="{kind}" src=")[^"]*(")'
-        data = "data:image/svg+xml;base64," + draw(kind)
-        html, count = re.subn(pattern, lambda m: m[1] + data + m[2], html)
-        if count != 1:
-            raise ValueError(f"Expected one plot for {kind}, found {count}")
-    LESSON.write_bytes(html.encode("utf-8"))
+    PLOT_DIR.mkdir(parents=True, exist_ok=True)
+    for name in ("sign", "absolute", "floor", "root", "log", "trig"):
+        (PLOT_DIR / f"{name}.svg").write_bytes(draw(name))
 
 
 if __name__ == "__main__":

@@ -1,16 +1,14 @@
-"""运行 python 绘制第一课数轴.py，用 Matplotlib 更新讲义内嵌的两组数轴。"""
+"""用 Matplotlib 重新生成 Vue 课程使用的 SVG 图表。"""
 
-import base64
 import io
 from pathlib import Path
-import re
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-LESSON = Path(__file__).with_name("第一课 数集.html")
+PLOT_DIR = Path(__file__).resolve().parent / "src/assets/plots"
 ACCENT = "#a64f38"
 INK = "#302c28"
 PAPER = "#f4efe6"
@@ -45,7 +43,7 @@ def number_lines(rows):
     stream = io.BytesIO()
     fig.savefig(stream, format="svg", facecolor=PAPER, metadata={"Date": None})
     plt.close(fig)
-    return base64.b64encode(stream.getvalue()).decode("ascii")
+    return b"\n".join(line.rstrip() for line in stream.getvalue().splitlines()) + b"\n"
 
 
 def main():
@@ -62,13 +60,9 @@ def main():
             (r"$\mathbb{Z}$", None, None, False, False),
         ],
     }
-    html = LESSON.read_bytes().decode("utf-8")
+    PLOT_DIR.mkdir(parents=True, exist_ok=True)
     for name, rows in charts.items():
-        pattern = rf'(<img data-plot="{name}" src=")[^"]*(")'
-        html, matches = re.subn(pattern, lambda m: m[1] + "data:image/svg+xml;base64," + number_lines(rows) + m[2], html)
-        if matches != 1:
-            raise ValueError(f"Expected one image for {name}, found {matches}")
-    LESSON.write_bytes(html.encode("utf-8"))
+        (PLOT_DIR / f"{name}.svg").write_bytes(number_lines(rows))
 
 
 if __name__ == "__main__":
