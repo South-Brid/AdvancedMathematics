@@ -16,6 +16,6 @@ npm run dev
 ## 维护课程
 
 - `src/course.js` 登记课名、时长和课程组件。
-- `src/lessons/` 存放 Vue 讲义，正文依次写概念、定义、课堂案例和程序应用。
+- `src/lessons/` 存放 Vue 讲义，按课堂顺序逐个知识点配板书原例，章末保留程序应用；阅读页目录取自各节标题。
 - `src/assets/plots/` 保存随应用打包的 SVG。需要重绘时，安装 Python 的 Matplotlib 和 NumPy，运行根目录对应的绘图脚本。
 - 根目录三份 HTML 是迁移前的独立离线版本，仍可双击阅读。后续课程在 Vue 项目中维护。
