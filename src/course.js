@@ -1,6 +1,7 @@
 import Sets from './lessons/Sets.vue'
 import Functions from './lessons/Functions.vue'
 import Limits from './lessons/Limits.vue'
+import FunctionLimits from './lessons/FunctionLimits.vue'
 
 export const bookPath = '/books/advanced-mathematics'
 export const lessons = [
@@ -18,5 +19,10 @@ export const lessons = [
     slug: 'limits', number: '第三课', title: '数列的极限', duration: '1:15:05',
     description: 'ε–N 定义、极限证明、收敛与子列',
     component: Limits,
+  },
+  {
+    slug: 'function-limits', number: '第四课', title: '函数的极限', duration: '57:05',
+    description: '无穷远处的极限、ε–δ 定义、左右极限与海涅定理',
+    component: FunctionLimits,
   },
 ]
