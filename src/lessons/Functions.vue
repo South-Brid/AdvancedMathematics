@@ -51,10 +51,15 @@
 </section>
 
 <section id="properties">
-<h2>有界性与单调性</h2>
+<h2>有界性、单调性与反函数的单调性</h2>
 <p>先用两条水平线夹住 sin x：−1 ≤ sin x ≤ 1。改看 eˣ，沿横轴向右总能超过给定的上界。有界性也取决于所选的区间。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3170">52:50 板书</a></p>
 <h3>有界</h3><p>在指定范围内，找一个固定的 M &gt; 0，使所有 |f(x)| ≤ M。上下界都要有。</p><p><b>板书</b>　1/x 在 (1, 2) 上介于 1/2 和 1 之间；在 (0, 1] 上，x 越靠近 0，函数值能越大。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3483">58:03</a></p>
-<h3>单调</h3><p>同一区间任取 x₁ &lt; x₂，比 f(x₁) 和 f(x₂)。严格递增或递减的函数可逆，反函数保持同方向。</p><p><b>板书</b>　x³ 和 ∛x 都严格递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3615">60:15</a></p>
+<h3>单调</h3><p>同一区间任取 x₁ &lt; x₂，比 f(x₁) 和 f(x₂)。</p>
+<div class="theorem">
+<h3>定理 · 严格单调函数的反函数</h3>
+<p>若 f 在区间 I 上严格单调，则它在值域 f(I) 上有反函数。f 严格递增时，反函数也严格递增；严格递减时，反函数也严格递减。</p>
+</div>
+<p>在 ℝ 上，x³ 严格递增，因此每个输出都能唯一倒推，反函数 ∛x 也严格递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3615">60:15</a></p>
 <figure class="example-plot"><img src="../assets/plots/bounded-reciprocal.svg" alt="1/x 靠近 0 时急剧升高，而在 1 和 2 之间保持在高度 1/2 与 1 之间。"><figcaption>沿曲线从 2 往左读。在 (1, 2) 内，1/2 &lt; 1/x &lt; 1；进入 (0, 1] 后，x 取 1/10、1/100，函数值就达到 10、100，并能继续增大。</figcaption></figure>
 </section>
 

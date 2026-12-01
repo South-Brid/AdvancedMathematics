@@ -55,19 +55,41 @@ const band = ref(4)
 
 <section id="properties">
 <h2>收敛数列的性质：定理 1–4</h2>
-<table><thead><tr><th>性质</th><th>结论与理由</th></tr></thead><tbody>
-<tr><th>唯一性</th><td>假设极限既是 A 又是 B，且 A &lt; B。取 ε = (B−A)/2。A 的开邻域和 B 的开邻域在中点处都不含端点。越过两个门槛中较大的那个，同一项必须既小于又大于中点，矛盾。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3046">50:46 证明</a></td></tr>
-<tr><th>有界性</th><td>取 ε = 1，尾部满足 |aₙ| &lt; |A|+1。再把前 N 项的绝对值和 |A|+1 一起取最大值，就管住了整个数列。反过来，有界数列也可能发散。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3314">55:14 证明</a></td></tr>
-<tr><th>保号性</th><td>若 A &gt; 0，取 ε = A/2，后面各项就都大于 A/2 &gt; 0。A &lt; 0 的情形类似。反过来，各项都为正，极限可能为 0，例如 1/n。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3644">60:44 板书</a></td></tr>
-<tr><th>保不等式性</th><td>两数列都收敛，且从某项起 aₙ ≤ bₙ，则 A ≤ B。即使每项严格小于，极限也可能相等。若已知 A &lt; B，则从某项起有 aₙ &lt; bₙ。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3827">63:47 推论</a></td></tr>
-</tbody></table>
+<div class="theorem">
+<h3>唯一性</h3>
+<p>若数列收敛，它的极限唯一。若 aₙ → A 且 aₙ → B，则 A = B。</p>
+</div>
+<p>假设极限既是 A 又是 B，且 A &lt; B。取 ε = (B−A)/2。A 的开邻域和 B 的开邻域在中点处都不含端点。越过两个门槛中较大的那个，同一项必须既小于又大于中点，矛盾。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3046">50:46 证明</a></p>
+<div class="theorem">
+<h3>有界性</h3>
+<p>若 aₙ 收敛到有限的 A，则存在 M &gt; 0，使每一项都满足 |aₙ| ≤ M。</p>
+</div>
+<p>取 ε = 1，尾部满足 |aₙ| &lt; |A|+1。再把前 N 项的绝对值和 |A|+1 一起取最大值，就管住了整个数列。因此，发现数列无界就能判定它发散。反过来，(−1)ⁿ 有界却发散。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3314">55:14 证明</a></p>
+<div class="theorem">
+<h3>保号性</h3>
+<p>若 aₙ → A 且 A &gt; 0，则从某一项起 aₙ &gt; 0；若 A &lt; 0，则从某一项起 aₙ &lt; 0。</p>
+</div>
+<p>若 A &gt; 0，取 ε = A/2，后面各项就都大于 A/2 &gt; 0。A &lt; 0 的情形类似。反过来，各项都为正，极限可能为 0，例如 1/n。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3644">60:44 板书</a></p>
+<div class="theorem">
+<h3>保不等式性</h3>
+<p>若 aₙ → A、bₙ → B，且从某一项起 aₙ ≤ bₙ，则 A ≤ B。</p>
+</div>
+<p>即使每项严格小于，极限也可能相等。若已知 A &lt; B，则从某项起有 aₙ &lt; bₙ。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3827">63:47 推论</a></p>
 </section>
 
 <section id="subsequence">
 <h2>子列与原数列：定理 5–6</h2>
-<p>原数列如果趋于 A，则任何子列也趋于 A。理由是子列保持原顺序，抽取到足够后面，就都属于同一个误差带。回看例 5：奇数项全为 1，偶数项全为 −1，两条子列的极限不同，于是原数列发散。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3918">65:18 板书</a></p>
+<div class="theorem">
+<h3>定理 · 收敛数列的子列</h3>
+<p>若 aₙ → A，则按原顺序抽出的每一条无限子列也趋于 A。</p>
+</div>
+<p>子列保持原顺序，抽取到足够后面，就都属于同一个误差带。回看例 5：奇数项全为 1，偶数项全为 −1，两条子列的极限不同，于是原数列发散。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3918">65:18 板书</a></p>
 <p>再看 sin(nπ/2)：它循环取 1，0，−1，0。分别取第 4k+1 项和第 4k+2 项（k ≥ 0），得到常数列 1 和 0，已经足够判定发散。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=4055">67:35 板书</a></p>
-<p>若奇数项和偶数项都趋于 A，就覆盖了原数列的全部项，原数列也趋于 A。课堂序列 0，1/2，0，1/4，0，1/8，… 的两条子列都趋于 0。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=4198">69:58 板书</a></p>
+<div class="theorem">
+<h3>定理 · 奇偶子列判别</h3>
+<p>aₙ → A，当且仅当奇数项子列和偶数项子列都趋于 A。两个子列合起来覆盖全部项号。</p>
+</div>
+<p>数列 0，1/2，0，1/4，0，1/8，… 的两条子列都趋于 0。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=4198">69:58 板书</a></p>
 <figure class="example-plot"><img src="../assets/plots/odd-even-sequences.svg" alt="奇数项全在高度零，偶数项依次为二分之一、四分之一、六分之一，逐渐靠近零。"><figcaption>把散点按项号拆开看。奇数项已经等于 0，偶数项从上方逼近 0。两组覆盖每一个项号，所以整列也趋于 0。</figcaption></figure>
 </section>
 

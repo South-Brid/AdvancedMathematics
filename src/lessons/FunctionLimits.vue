@@ -62,9 +62,12 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
 </section>
 
   <section id="one-sided">
-    <h2>单侧极限 · 例 4 的分段函数</h2>
+    <h2>左右极限判别定理与例 4</h2>
     <p>从 x₀ 的右边靠近，记作 x → x₀⁺，只查 x₀ &lt; x &lt; x₀ + δ。从左边靠近，记作 x → x₀⁻，只查 x₀ − δ &lt; x &lt; x₀。上标指横轴上的来向。<a :href="replay(2166)">36:06 右极限</a> · <a :href="replay(2240)">37:20 左极限</a></p>
-    <p class="definition">当点的两侧都有定义域中的点任意靠近它时，双侧极限等于 A，当且仅当左极限和右极限都等于 A。<a :href="replay(2308)">38:28 判据</a></p>
+    <div class="theorem">
+<h3>定理 · 左右极限判别</h3>
+<p>当点的两侧都有定义域中的点任意靠近它时，双侧极限等于 A，当且仅当左极限和右极限都等于 A。<a :href="replay(2308)">38:28 判据</a></p>
+</div>
     <table><caption>例 4　在 0 的两侧分别读哪一段？</caption>
       <thead><tr><th>输入</th><th>f(x)</th><th>读出的高度</th></tr></thead><tbody>
         <tr><th>x &lt; 0</th><td>x²</td><td>从左靠近，趋于 0</td></tr>
@@ -76,19 +79,37 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
   </section>
 
   <section id="properties">
-    <h2>函数极限的性质</h2>
+    <h2>函数极限的性质定理</h2>
     <p>趋近方式共有六种：+∞、−∞、∞、x₀⁺、x₀⁻、x₀。选定同一种趋近方式，以下性质都适用。“最终”在有限点附近指 x 足够靠近目标点，在无穷远处指 x 走得足够远。<a :href="replay(2445)">40:45 板书</a></p>
-    <table><thead><tr><th>性质</th><th>怎样使用</th></tr></thead><tbody>
-      <tr><th>唯一性</th><td>同一趋近方式下，若极限存在，只能有一个值。</td></tr>
-      <tr><th>局部有界性</th><td>若极限 A 有限，取 ε = 1，最终就有 |f(x)| &lt; |A| + 1。<a :href="replay(2519)">41:59 板书</a></td></tr>
-      <tr><th>局部保号性</th><td>若 A &gt; 0，取 ε = A/2，最终 f(x) &gt; A/2 &gt; 0。反过来，若最终 f(x) &gt; 0 且极限存在，只能推出 A ≥ 0。<a :href="replay(2679)">44:39 板书</a></td></tr>
-      <tr><th>保不等式性</th><td>若最终 f(x) ≤ g(x) 且两极限都存在，则它们的极限也按 ≤ 排列。例如 1/(x²+1) &lt; 1/x²，但 x → +∞ 时两者都趋于 0。<a :href="replay(2816)">46:56 反例看严格小于号</a></td></tr>
-    </tbody></table>
+    <div class="theorem">
+<h3>唯一性</h3>
+<p>在同一趋近方式下，若函数极限存在，则极限值唯一。</p>
+</div>
+<p>例如 arctan x 在 +∞ 与 −∞ 处的趋近方式不同，两端可以有不同的极限。</p>
+<div class="theorem">
+<h3>局部有界性</h3>
+<p>若函数趋于有限的 A，则在这一趋近过程中，函数值最终有界。</p>
+</div>
+<p>若极限 A 有限，取 ε = 1，最终就有 |f(x)| &lt; |A| + 1。<a :href="replay(2519)">41:59 板书</a></p>
+<div class="theorem">
+<h3>局部保号性</h3>
+<p>若函数极限为正，则函数值最终为正；若极限为负，则函数值最终为负。</p>
+</div>
+<p>若 A &gt; 0，取 ε = A/2，最终 f(x) &gt; A/2 &gt; 0。反过来，若最终 f(x) &gt; 0 且极限存在，只能推出 A ≥ 0。<a :href="replay(2679)">44:39 板书</a></p>
+<div class="theorem">
+<h3>保不等式性</h3>
+<p>在同一趋近方式下，若 f(x) → A、g(x) → B 且最终 f(x) ≤ g(x)，则 A ≤ B。</p>
+</div>
+<p> 1/(x²+1) &lt; 1/x²，但 x → +∞ 时两者都趋于 0。<a :href="replay(2816)">46:56 反例看严格小于号</a></p>
   </section>
 
   <section id="heine">
     <h2>海涅定理 · 用数列检验函数极限</h2>
-    <p class="definition">lim<sub>x→x₀</sub> f(x) = A，当且仅当对<b>每一列</b>趋于 x₀ 的定义域内的点 xₙ（xₙ ≠ x₀），都有 f(xₙ) → A。<a :href="replay(2958)">49:18 定理</a></p>
+    <div class="theorem">
+<h3>海涅定理</h3>
+<p>设定义域中的点能任意接近 x₀（且异于 x₀）。lim<sub>x→x₀</sub> f(x) = A，当且仅当对<b>每一列</b>趋于 x₀ 的定义域内的点 xₙ（xₙ ≠ x₀），都有 f(xₙ) → A。<a :href="replay(2958)">49:18 定理</a></p>
+</div>
+    <p><b>用法</b>　已知函数极限，任选一列合格的输入都能得到相同的输出极限。反过来，要否定函数极限，找两列趋向同一点、输出却趋向不同值的输入就够了。</p>
     <p>x → 0 时，sin(1/x) 有没有极限？挑两列都从右边趋于 0 的输入，让正弦里的角分别落在零点和波峰上。<a :href="replay(3169)">52:49 课堂图</a></p>
     <table><thead><tr><th>输入怎样选（n ≥ 1）</th><th>函数值怎样走</th></tr></thead><tbody>
       <tr><th>xₙ = 1/(nπ)</th><td>sin(nπ) = 0，恒在零点。</td></tr>
