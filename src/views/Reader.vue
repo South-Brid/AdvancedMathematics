@@ -1,13 +1,39 @@
 <script setup>
-import { onMounted, ref } from 'vue'
+import { onMounted, onUnmounted, ref } from 'vue'
 import { bookPath, lessons } from '../course'
 const content = ref(null)
 const topics = ref([])
+const current = ref('')
+const expanded = ref(false)
+const toggle = ref(null)
+let sections = []
+let observer
+function trackSection() {
+  if (!sections.length) return
+  const atEnd = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+  const section = atEnd ? sections.at(-1) : sections.findLast(el => el.getBoundingClientRect().top <= 92)
+  current.value = (section || sections[0]).id
+}
+function closeOutline() {
+  if (expanded.value) {
+    expanded.value = false
+    toggle.value?.focus({ preventScroll: true })
+  }
+}
 onMounted(() => {
-  topics.value = Array.from(content.value.querySelectorAll('article > section[id]'), section => ({
+  sections = Array.from(content.value.querySelectorAll('article > section[id]'))
+  topics.value = sections.map(section => ({
     id: section.id,
     title: section.querySelector('h2').textContent,
   }))
+  trackSection()
+  window.addEventListener('scroll', trackSection, { passive: true })
+  observer = new ResizeObserver(trackSection)
+  sections.forEach(el => observer.observe(el))
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', trackSection)
+  observer?.disconnect()
 })
 const props = defineProps({ index: { type: Number, required: true } })
 const lesson = lessons[props.index]
@@ -20,10 +46,20 @@ const next = lessons[props.index + 1]
     <h1>{{ lesson.number }} · {{ lesson.title }}</h1>
     <a :href="'https://www.bilibili.com/video/BV193JS62EPF/?p=' + (index + 1)">宋浩老师 · 回看原课 ↗</a> <span class="muted">{{ lesson.duration }}</span>
   </header>
-  <nav class="topics" aria-label="本课目录">
-    <a v-for="{ id, title } in topics" :key="id" :href="'#' + id">{{ title }}</a>
-  </nav>
-  <div ref="content"><component :is="lesson.component" /></div>
+  <div class="reader-grid">
+    <nav class="outline" aria-label="本课鸟瞰图" @keydown.esc="closeOutline">
+      <strong class="outline-label">本课鸟瞰图</strong>
+      <button ref="toggle" type="button" class="outline-toggle" aria-controls="outline-links"
+        :aria-expanded="expanded" @click="expanded = !expanded">
+        本课鸟瞰图 <span>{{ expanded ? '收起 ▴' : '展开 ▾' }}</span>
+      </button>
+      <div id="outline-links" :class="{ expanded }">
+        <a v-for="{ id, title } in topics" :key="id" :href="'#' + id"
+          :aria-current="id === current ? 'location' : undefined" @click="closeOutline">{{ title }}</a>
+      </div>
+    </nav>
+    <div ref="content" class="reader-content"><component :is="lesson.component" /></div>
+  </div>
   <footer class="paging">
     <RouterLink v-if="previous" :to="bookPath + '/' + previous.slug">← {{ previous.title }}</RouterLink>
     <RouterLink :to="bookPath">全书目录</RouterLink>

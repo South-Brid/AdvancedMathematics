@@ -20,7 +20,10 @@ const router = createRouter({
   ],
   scrollBehavior(to, from, saved) {
     if (saved) return saved
-    if (to.hash) return { el: to.hash }
+    if (to.hash) {
+      const el = document.getElementById(to.hash.slice(1))
+      if (el) return { el, top: parseFloat(getComputedStyle(el).scrollMarginTop) || 0 }
+    }
     return { top: 0 }
   },
 })
