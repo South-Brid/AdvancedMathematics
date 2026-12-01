@@ -5,12 +5,13 @@
 <h2>函数的定义与相等</h2>
 <p>给定非空数集 D，每个 x ∈ D 必须恰好对应一个 y。在坐标系里看，一条对应于允许输入的竖线，和函数图像恰好相交一次。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=136">02:16 板书</a></p>
 <p>从定义域 D 里取一个 x，按规则 f 得到唯一的 y。所有实际得到的 y 组成值域。判断两个函数是否相同，要看<strong>定义域和对应规则</strong>。<a class="time" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=678">板书 11:18</a></p>
-<table><thead><tr><th>老师的对照</th><th>怎么判断</th></tr></thead><tbody>
+<table><thead><tr><th>待比较的函数</th><th>怎么判断</th></tr></thead><tbody>
 <tr><td>y = 2x 和 S = 2t</td><td>输入都取实数时，换字母仍是同一个“乘 2”规则。</td></tr>
 <tr><td>1 和 x⁰</td><td>按课中约定，x⁰ 要求 x ≠ 0。即使都输出 1，定义域也不同。</td></tr>
 <tr><td>√(x²) 和 (√x)²</td><td>前者是 |x|，x 可取任意实数；后者是 x，只在 x ≥ 0 时有意义。取 x = −2 就能分清。</td></tr>
 </tbody></table>
-<details><summary>定义域从哪里来？函数怎样表示？</summary><p>实际问题先看情境允许哪些输入；只给算式时，取让算式在实数范围内有意义的所有输入。老师列出三种表示法：用公式描述规则，用表格列出对应值，用图像看变化。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=741">12:21</a></p></details>
+<figure class="example-plot"><img src="../assets/plots/root-domains.svg" alt="绝对值的 V 形覆盖整条实轴，另一函数只与右半支重合。"><figcaption>取 x = −2，实线给出 2，虚线在这里没有定义。即使两图在右半边重合，两个函数的定义域仍然不同。</figcaption></figure>
+<details><summary>定义域从哪里来？函数怎样表示？</summary><p>实际问题先看情境允许哪些输入；只给算式时，取让算式在实数范围内有意义的所有输入。函数有三种常见的表示法：用公式描述规则，用表格列出对应值，用图像看变化。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=741">12:21</a></p></details>
 </section>
 
 <section id="pieces">
@@ -28,38 +29,41 @@
 <section id="combine">
 <h2>四则运算与复合函数</h2>
 <p>加、减、乘都取两个函数定义域的交集。做除法，还要删去使分母等于 0 的输入。<a class="time" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1225">板书 20:25</a></p>
-<p>复合函数 y = f(g(x)) 要过两道关：先能算出 g(x)，再确认这个输出属于 f 的定义域。老师先把 u 代入 sin u，然后故意让根号接收一个负数。</p>
+<p>复合函数 y = f(g(x)) 要过两道关：先能算出 g(x)，再确认这个输出属于 f 的定义域。例如，sin u 接受任意实数 u，而 √u 要求 u ≥ 0。</p>
 <table><thead><tr><th>课堂例子</th><th>从里往外走</th><th>输入条件</th></tr></thead><tbody>
 <tr><td>sin((x²+1)/2)</td><td>x → (x²+1)/2 → sin</td><td>x ∈ ℝ。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1339">22:19</a></td></tr>
 <tr><td>√(−1−x²)</td><td>先算 −1−x²，再试着开平方。</td><td>内层总是负数，没有实数输入可用。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1516">25:16</a></td></tr>
 <tr><td><b>例 4</b>　√(sin x)</td><td>x → sin x → 开平方</td><td>题设 x ∈ [0, π/2]，内层输出在 [0, 1]。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1562">26:02</a></td></tr>
 <tr><td>ln(sin(√x))</td><td>x → √x → sin → ln</td><td>x ≥ 0 且 sin(√x) &gt; 0。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1647">27:27</a></td></tr>
 </tbody></table>
+<figure class="example-plot"><img src="../assets/plots/compose-sine.svg" alt="从 0 到 π/2 的两条曲线分别表示正弦值和对它开平方后的值。"><figcaption>例 4 取 x = π/6。沿竖线先读出 sin x = 1/2，再读出 √(sin x) = √(1/2)。</figcaption></figure>
 </section>
 
 <section id="inverse">
 <h2>反函数：从 y 倒推 x</h2>
 <p>若原函数值域中的每个 y 都恰好来自一个 x，则定义 f⁻¹(y) = x。它把值域映回定义域。交换图上各点的两个坐标，原图就关于 y = x 映成反函数图像。</p>
-<p>板书先从 y = 2x 解出 x = y/2，再交换字母写成 y = x/2。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2239">37:19 板书</a></p>
+<p>从 y = 2x 解出 x = y/2，再交换字母写成 y = x/2。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2239">37:19 板书</a></p>
 <details><summary>为什么整个抛物线不能直接倒过来？</summary><p>在 ℝ 上，(−1)² 和 1² 都等于 1。倒推会得到两个输入。把平方函数限制到 [0, +∞) 就能唯一倒推。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2450">40:50</a></p></details>
 <table><thead><tr><th>原函数</th><th>倒推并交换记号</th><th>反函数定义域</th></tr></thead><tbody><tr><td>y = 2x − 1</td><td>2x = y + 1，所以 f⁻¹(x) = (x+1)/2。</td><td>ℝ　<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2626">43:46</a></td></tr><tr><td>y = √x</td><td>x = y²，所以 f⁻¹(x) = x²，只取右半支。</td><td>[0, +∞)　<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2718">45:18</a></td></tr><tr><td><b>例 5</b>　y = 2x³ + 1</td><td>x³ = (y−1)/2，所以 f⁻¹(x) = ∛((x−1)/2)。</td><td>ℝ　<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2896">48:16</a></td></tr></tbody></table>
 <figure><img data-plot="root" src="../assets/plots/root.svg" alt="平方根及其反函数右半支平方曲线关于 y 等于 x 对称。"><figcaption>(4, 2) 在 y = √x 上，(2, 4) 就在反函数上。</figcaption></figure>
 <p>例 5 的关键一步是开立方：2x³ = y−1，因此每一个实数 y 都恰好对应一个实数 x。交换记号后，反函数的输入仍可取遍 ℝ。</p>
+<figure class="example-plot"><img src="../assets/plots/inverse-cubic.svg" alt="三次函数与它的反函数关于虚线 y=x 互为镜像，标出互换的 (0,1) 和 (1,0)。"><figcaption>例 5　原函数把 0 送到 1，反函数把 1 送回 0。将 (0, 1) 关于虚线 y = x 翻过去，恰好落在 (1, 0)。</figcaption></figure>
 </section>
 
 <section id="properties">
 <h2>有界性与单调性</h2>
-<p>先用两条水平线夹住 sin x：−1 ≤ sin x ≤ 1。改看 eˣ，沿横轴向右总能超过给定的上界。这时老师再问：把观察范围缩小，有界性会改变吗？<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3170">52:50 板书</a></p>
+<p>先用两条水平线夹住 sin x：−1 ≤ sin x ≤ 1。改看 eˣ，沿横轴向右总能超过给定的上界。有界性也取决于所选的区间。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3170">52:50 板书</a></p>
 <h3>有界</h3><p>在指定范围内，找一个固定的 M &gt; 0，使所有 |f(x)| ≤ M。上下界都要有。</p><p><b>板书</b>　1/x 在 (1, 2) 上介于 1/2 和 1 之间；在 (0, 1] 上，x 越靠近 0，函数值能越大。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3483">58:03</a></p>
 <h3>单调</h3><p>同一区间任取 x₁ &lt; x₂，比 f(x₁) 和 f(x₂)。严格递增或递减的函数可逆，反函数保持同方向。</p><p><b>板书</b>　x³ 和 ∛x 都严格递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3615">60:15</a></p>
+<figure class="example-plot"><img src="../assets/plots/bounded-reciprocal.svg" alt="1/x 靠近 0 时急剧升高，而在 1 和 2 之间保持在高度 1/2 与 1 之间。"><figcaption>沿曲线从 2 往左读。在 (1, 2) 内，1/2 &lt; 1/x &lt; 1；进入 (0, 1] 后，x 取 1/10、1/100，函数值就达到 10、100，并能继续增大。</figcaption></figure>
 </section>
 
 <section id="trig">
 <h2>例 6 · 在单调区间上取反函数</h2>
-<p>sin x 在整条实轴上会反复取到同一个值。老师截取 [−π/2, π/2] 这一段，把每个正弦值对应到唯一的角；余弦则选 [0, π] 上递减的那一段。</p>
+<p>sin x 在整条实轴上会反复取到同一个值。截取 [−π/2, π/2] 这一段，把每个正弦值对应到唯一的角；余弦则选 [0, π] 上递减的那一段。</p>
 <p><b>arcsin x</b>　输入 [−1, 1]，角度落在 [−π/2, π/2]，函数递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3826">63:46</a></p>
 <p><b>arccos x</b>　输入 [−1, 1]，角度落在 [0, π]，函数递减。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3917">65:17</a></p>
-<details><summary>板书算一遍：arcsin(1/2) 等于多少？</summary><p>sin(π/6) = 1/2，且 π/6 在 [−π/2, π/2] 里，所以答案是 π/6。5π/6 的正弦也等于 1/2，但它超出主值范围。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4008">66:48</a></p></details>
+<details><summary>怎样计算 arcsin(1/2)？</summary><p>sin(π/6) = 1/2，且 π/6 在 [−π/2, π/2] 里，所以答案是 π/6。5π/6 的正弦也等于 1/2，但它超出主值范围。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4008">66:48</a></p></details>
 <p>arccos 0 = π/2，arccos 1 = 0。把所得角度代回 cos，就能检验。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4116">68:36 板书</a></p>
 <p><b>arctan x</b>　输入 ℝ，角度落在 (−π/2, π/2)，函数递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4367">72:47</a></p>
 <p>arctan 1 = π/4，arctan(√3/3) = π/6。x 向正无穷增大时，arctan x 接近 π/2，但取不到它。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4384">73:04 板书</a></p>
@@ -73,7 +77,8 @@
 <details><summary>奇偶运算速记</summary><p>在共同的对称定义域上，奇 + 奇仍为奇，偶 + 偶仍为偶。奇 × 奇为偶，奇 × 偶为奇，偶 × 偶为偶。复合时从内向外代入 −x，例如奇函数套奇函数仍为奇。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4846">80:46</a></p></details>
 <p>若奇函数在 0 有定义，令 x = 0 得 f(0) = −f(0)，于是 f(0) = 0。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5028">83:48 板书</a></p>
 <h3>周期</h3><p>平移 T &gt; 0 后定义域和函数值都重复。若存在最小的正周期，通常把它称作周期。</p><p><b>板书</b>　sin x 的最小正周期为 2π，tan x 的为 π；常数函数的任意正数都是周期。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5206">86:46</a></p>
-<details><summary>老师的反例：有周期，却没有最小正周期</summary><p>狄利克雷函数在有理数处取 1，在无理数处取 0。加上任意正有理数 T，都不改变有理性，因此 T 是周期。T/2 仍是正有理数，还能更小。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5388">89:48</a></p></details>
+<details><summary>反例 · 有周期，却没有最小正周期</summary><p>狄利克雷函数在有理数处取 1，在无理数处取 0。加上任意正有理数 T，都不改变有理性，因此 T 是周期。T/2 仍是正有理数，还能更小。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5388">89:48</a></p></details>
+<figure class="example-plot"><img src="../assets/plots/symmetry-period.svg" alt="正弦绕原点对称，两个相邻波峰相隔 2π；虚线 1/(1+x²) 关于纵轴对称。"><figcaption>实线绕原点转半圈后重合，相邻波峰的横坐标相差 2π。虚线在 x 和 −x 处等高，左右两半关于纵轴对称。</figcaption></figure>
 </section>
 
 <section id="elementary">
@@ -86,7 +91,7 @@
 <figure><img data-plot="log" src="../assets/plots/log.svg" alt="指数与自然对数关于对角线对称，点零一与一零互换。"><figcaption>同样的读法：e⁰ = 1，所以 ln 1 = 0。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5747">指数与对数板书 95:47</a></figcaption></figure>
 <p>由基本初等函数经过有限次四则运算和复合，在所讨论的区间上用一个式子表示的函数，称为初等函数。</p>
 <p><strong>怎么组合？</strong> 本课用有限次四则运算和复合来构造初等函数。例如 sin(x²) + 2x + eˣ。<a class="time" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5929">98:49</a></p>
-<details><summary>写成分段形式，就一定不是初等函数吗？</summary><p>仍要看能否化成一个初等表达式。老师用 |x| 举例：它可以分段写，也可以统一写成 √(x²)，因此是初等函数。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=6037">100:37</a></p></details>
+<details><summary>写成分段形式，就一定不是初等函数吗？</summary><p>仍要看能否化成一个初等表达式。例如 |x| 可以分段写，也可以统一写成 √(x²)，因此是初等函数。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=6037">100:37</a></p></details>
 </section>
 
 <section id="programming">

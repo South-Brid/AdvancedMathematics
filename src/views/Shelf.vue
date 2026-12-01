@@ -8,7 +8,7 @@ import { bookPath, lessons } from '../course'
     <RouterLink :to="bookPath" class="book" aria-label="打开《高等数学》目录">
       <BookCover />
       <div class="book-name">高等数学 <span aria-hidden="true">↗</span></div>
-      <div class="muted">宋浩老师 · {{ lessons.length }} 课</div>
+      <div class="muted">宋浩 · {{ lessons.length }} 课</div>
     </RouterLink>
   </div>
 </template>

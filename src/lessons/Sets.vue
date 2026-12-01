@@ -42,16 +42,16 @@ const intervalName = computed(() => {
 <div class="axis" style="--lo:20%;--hi:80%" aria-hidden="true"><div class="segment"></div><span id="leftDot" :class="{ closed: left }" class="point" style="--x:20%">1</span><span id="rightDot" :class="{ closed: right }" class="point" style="--x:80%">3</span></div>
 <div class="controls"><label><input v-model="left" type="checkbox" id="left"> 包含 1</label><label><input v-model="right" type="checkbox" id="right"> 包含 3</label></div></div>
 <figcaption class="caption">● 取到端点，用方括号；○ 排除端点，用圆括号。</figcaption></figure>
-<p class="caption"><strong>课堂例</strong>　老师把 {x | 1 &lt; x &lt; 3} 写成 (1, 3)，在 1 和 3 处各画一个空心点。</p>
+<p class="caption"><strong>课堂例</strong>　{x | 1 &lt; x &lt; 3} = (1, 3)。端点 1 和 3 都不满足严格不等式，所以两端都是空心点。</p>
 <a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=222">回看开区间板书 · 03:42</a>
-<p>老师还把 0 &lt; x &lt; 1 写成集合 {x | 0 &lt; x &lt; 1}，再简记为 (0, 1)。从不等式到集合再到区间，选出的都是同一段数轴。<a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=399">06:39 板书</a></p>
+<p>把 0 &lt; x &lt; 1 写成集合 {x | 0 &lt; x &lt; 1}，再简记为 (0, 1)。从不等式到集合再到区间，选出的都是同一段数轴。<a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=399">06:39 板书</a></p>
 <h3>从有限区间到无穷区间</h3><p>先找端点，再看方向。例如 x ≤ 2，在 2 处画实心点，向左延伸。</p><img data-plot="rays" src="../assets/plots/rays.svg" class="plot" alt="x 大于 1：从 1 空心向右。x 大于等于 2：从 2 实心向右。x 小于 0：从 0 空心向左。x 小于等于 2：从 2 实心向左。"><a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=695">回看四个例子的板书 · 11:35</a>
 </section>
 
 <section id="near">
 <h2>邻域与去心邻域</h2>
 <p>给定中心 a 和半径 δ &gt; 0，|x − a| &lt; δ 的所有点构成邻域 (a − δ, a + δ)。再加上 x ≠ a，距离条件就成为 0 &lt; |x − a| &lt; δ，这叫去心邻域。</p>
-<p>板书取中心 a、半径 δ &gt; 0。把 |x − a| &lt; δ 拆成 −δ &lt; x − a &lt; δ，三边同时加 a，得到 a − δ &lt; x &lt; a + δ。下图取 a = 2，可拖动半径练习。</p><a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=969">回看邻域推导 · 16:09</a><figure><div class="board">
+<p>取中心 a、半径 δ &gt; 0。把 |x − a| &lt; δ 拆成 −δ &lt; x − a &lt; δ，三边同时加 a，得到 a − δ &lt; x &lt; a + δ。下图取 a = 2，可拖动半径练习。</p><a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=969">回看邻域推导 · 16:09</a><figure><div class="board">
 <output id="nearText" for="radius omit" aria-live="polite">{{ omit ? "0 &lt; " : "" }}|x − 2| &lt; {{ radius }}　⇔　x ∈ {{ omit ? "(" + low + ", 2) ∪ (2, " + high + ")" : "(" + low + ", " + high + ")" }}</output>
 <div class="axis" id="nearAxis" :style="{ '--lo': (50 - 20 * radius) + '%', '--hi': (50 + 20 * radius) + '%' }" aria-hidden="true"><div class="ruler"><span>δ</span></div><div class="segment"></div><span class="point" id="low" style="--x:var(--lo)">{{ low }}</span><span class="point" :class="{ closed: !omit }" id="center" style="--x:50%">2</span><span class="point" id="high" style="--x:var(--hi)">{{ high }}</span></div>
 <div class="controls"><label>半径 δ <input v-model.number="radius" type="range" id="radius" min="0.5" max="2" step="0.5"></label><label><input v-model="omit" type="checkbox" id="omit"> 去掉中心</label></div></div>
@@ -72,6 +72,7 @@ const intervalName = computed(() => {
 <h2>程序应用</h2>
 <h3>接口延迟分桶</h3>
 <p>一次请求耗时正好 100 ms，该进哪个桶？假设监控按 [0, 100)、[100, 300)、[300, +∞) 统计。100 属于第二个桶，300 属于第三个。每个非负耗时恰好落入一个区间，统计时不会重复或遗漏。</p>
+<figure class="example-plot"><img src="../assets/plots/latency-buckets.svg" alt="三个延迟区间沿毫秒轴排列。100 位于第二行的实心左端，300 位于第三行的实心左端。"><figcaption>沿 100 ms 竖着看，第一行是空心，第二行是实心，所以正好 100 ms 的请求只计入第二桶。</figcaption></figure>
 <details><summary>看 Python 怎样处理端点</summary>
 <pre class="example-code"><code>def latency_bucket(ms):
     if ms &lt; 0:

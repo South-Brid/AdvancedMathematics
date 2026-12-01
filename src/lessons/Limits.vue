@@ -7,16 +7,16 @@ const band = ref(4)
 <article class="lesson-body">
 <section id="sequence">
 <h2>数列、通项和子列</h2>
-<p>把正整数 n 按次序送入同一条规则，得到的第 n 项记作 aₙ。老师列出 1/2，1/4，1/8，… 和 1/2，2/3，3/4，…：第一列的通项是 1/2<sup>n</sup>，第二列是 n/(n+1)。写下通项，才能讨论后面任意一项。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=136">02:16 板书</a></p>
+<p>把正整数 n 按次序送入同一条规则，得到的第 n 项记作 aₙ。比较 1/2，1/4，1/8，… 和 1/2，2/3，3/4，…：第一列的通项是 1/2<sup>n</sup>，第二列是 n/(n+1)。写下通项，才能讨论后面任意一项。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=136">02:16 板书</a></p>
 <p><b>有界</b>：存在固定的 M &gt; 0，对每一项都有 |aₙ| ≤ M。<b>单调不减</b>：每项都不小于前一项；单调不增则相反。<b>子列</b>：按原来的先后次序挑出无穷多项，例如所有偶数项。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=364">06:04 板书</a></p>
 </section>
 
 <section id="epsilon">
 <h2>收敛的直观与 ε–N 定义</h2>
-<p>常数列 1 的各项都在高度 1；数列 1/n 一直下降并靠近 0；数列 n 一直增大，没有有限极限。老师接着画一列上下摆动的点，说明“趋近”也可以从两侧发生。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=674">11:14 板书</a></p>
+<p>常数列 1 的各项都在高度 1；数列 1/n 一直下降并靠近 0；数列 n 一直增大，没有有限极限。数列也可以在目标高度的两侧交替取值，只要到这个高度的距离趋于 0。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=674">11:14 板书</a></p>
 <p class="definition"><b>定义</b>　对任意 ε &gt; 0，都存在正整数 N，使得对<b>所有</b> n &gt; N，都有 |aₙ − A| &lt; ε。记作 <span class="formula">lim<sub>n→∞</sub> aₙ = A</span>。</p><a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=765">12:45 板书</a>
 <p><b>符号怎么读？</b> ε 指定纵轴上的距离，N 是横轴上的项号门槛。|aₙ−A| &lt; ε 等价于 A−ε &lt; aₙ &lt; A+ε。先给任意 ε，再找一个能管住整个尾部的 N；若存在某个 ε &gt; 0，无论 N 多大后面总有点落在带外，数列就不趋于这个 A。</p>
-<p>老师画的是 <span class="formula">aₙ = 1 + (−1)<sup>n+1</sup>/n</span>。前五项是 2、1/2、4/3、3/4、6/5，分别落在 1 的上下两侧。它们到 1 的距离都是 <b>1/n</b>。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=1187">19:47 课堂图</a></p>
+<p>以数列 <span class="formula">aₙ = 1 + (−1)<sup>n+1</sup>/n</span> 为例。前五项是 2、1/2、4/3、3/4、6/5，分别落在 1 的上下两侧。它们到 1 的距离都是 <b>1/n</b>。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=1187">19:47 课堂图</a></p>
 <figure class="board">
 <fieldset><legend>选一个容许误差 ε</legend><label><input type="radio" name="band" v-model="band" :value="2"> 1/2</label><label><input type="radio" name="band" v-model="band" :value="4"> 1/4</label><label><input type="radio" name="band" v-model="band" :value="10"> 1/10</label></fieldset>
 <img v-show="band === 2" data-plot="band2" src="../assets/plots/band2.svg" alt="误差为二分之一，第 2 项恰在边界，从第 3 项起都在带内。">
@@ -35,7 +35,7 @@ const band = ref(4)
 <h3>例 1　证明 n/(n+1) → 1</h3>
 <ol><li><b>算距离。</b> 对 n ≥ 1，<span class="formula">|n/(n+1) − 1| = 1/(n+1)</span>。</li>
 <li><b>倒推项号。</b> 要让距离小于 ε，解出 <span class="formula">1/(n+1) &lt; ε ⇔ n &gt; 1/ε − 1</span>。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=1814">30:14 板书</a></li>
-<li><b>正向写证明。</b> 任给 ε &gt; 0，按板书从刚解出的门槛往上取一个整数。取 <span class="formula">N = max{1, ⌊1/ε−1⌋+1}</span>，其中 ⌊·⌋ 表示向下取整。这样 N &gt; 1/ε−1。只要 n &gt; N，就有 n+1 &gt; 1/ε，所以 |aₙ−1| &lt; ε。由定义，极限为 1。</li></ol>
+<li><b>正向写证明。</b> 任给 ε &gt; 0，从刚解出的门槛往上取一个整数。取 <span class="formula">N = max{1, ⌊1/ε−1⌋+1}</span>，其中 ⌊·⌋ 表示向下取整。这样 N &gt; 1/ε−1。只要 n &gt; N，就有 n+1 &gt; 1/ε，所以 |aₙ−1| &lt; ε。由定义，极限为 1。</li></ol>
 <details><summary>为什么不必找最小的 N？</summary><p>把 N 取大，只会略去更多开头的项，后面的保证依然成立。例如 ε = 0.01，第 99 项误差恰为 0.01，从第 100 项起已经合格，取 N = 100 也能完成证明。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=1997">33:17 板书</a></p></details>
 <h4>例 2、例 3 · 同一种证明怎样换底数？</h4>
 <table><thead><tr><th>要证的极限</th><th>怎样让误差小于 ε</th></tr></thead><tbody>
@@ -43,11 +43,12 @@ const band = ref(4)
 <tr><th>q<sup>n</sup> → 0<br>（|q| &lt; 1）</th><td>q = 0 时每项都是 0。若 0 &lt; |q| &lt; 1，误差是 |q|<sup>n</sup>。取对数得到 n ln|q| &lt; ln ε；因为 ln|q| &lt; 0，除法要反向，故取正整数 N &gt; ln ε / ln|q|。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=2373">39:33 例 3</a></td></tr>
 </tbody></table>
 <p>ε 由你任意指定；N 可以随 ε 改变，只要足够大。带外允许有有限多项。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=2544">42:24 定义的几何意义</a></p>
+<figure class="example-plot"><img src="../assets/plots/geometric-sequences.svg" alt="2 的负 n 次方为正，负二分之一的 n 次方在正负之间交替；两者到零的距离相同。"><figcaption>圆点是 2⁻ⁿ，叉号是 (−1/2)ⁿ。偶数项重合，奇数项高度互为相反数；每向右一步，两列到 0 的距离都减半。</figcaption></figure>
 </section>
 
 <section id="divergence">
 <h2>例 5 · 交替数列为什么发散？</h2>
-<p>板书列出 aₙ = (−1)<sup>n+1</sup> 的各项：1，−1，1，−1，…。若把 1 当候选极限，任取多大的 N，后面仍有 −1；换成 −1，也同样会遇到 1。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=2595">43:15 板书</a></p>
+<p>写出 aₙ = (−1)<sup>n+1</sup> 的各项：1，−1，1，−1，…。若把 1 当候选极限，任取多大的 N，后面仍有 −1；换成 −1，也同样会遇到 1。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=2595">43:15 板书</a></p>
 <figure class="board"><img data-plot="alternate" src="../assets/plots/alternate.svg" alt="奇数项全在高度 1，偶数项全在高度负 1，二者距离始终为 2。"><figcaption>点始终分成上下两排，两排之间的距离一直是 2。</figcaption></figure>
 <p>能否靠近另一个 A？取 ε = 1/2，误差带的全宽只有 1，而 1 与 −1 相距 2。无论带子放在哪里，总有一排点落在外面，且这排点会无穷多次出现。</p>
 </section>
@@ -67,6 +68,7 @@ const band = ref(4)
 <p>原数列如果趋于 A，则任何子列也趋于 A。理由是子列保持原顺序，抽取到足够后面，就都属于同一个误差带。回看例 5：奇数项全为 1，偶数项全为 −1，两条子列的极限不同，于是原数列发散。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=3918">65:18 板书</a></p>
 <p>再看 sin(nπ/2)：它循环取 1，0，−1，0。分别取第 4k+1 项和第 4k+2 项（k ≥ 0），得到常数列 1 和 0，已经足够判定发散。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=4055">67:35 板书</a></p>
 <p>若奇数项和偶数项都趋于 A，就覆盖了原数列的全部项，原数列也趋于 A。课堂序列 0，1/2，0，1/4，0，1/8，… 的两条子列都趋于 0。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=3&amp;t=4198">69:58 板书</a></p>
+<figure class="example-plot"><img src="../assets/plots/odd-even-sequences.svg" alt="奇数项全在高度零，偶数项依次为二分之一、四分之一、六分之一，逐渐靠近零。"><figcaption>把散点按项号拆开看。奇数项已经等于 0，偶数项从上方逼近 0。两组覆盖每一个项号，所以整列也趋于 0。</figcaption></figure>
 </section>
 
 <section id="review">

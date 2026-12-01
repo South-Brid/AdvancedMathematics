@@ -44,7 +44,7 @@ const next = lessons[props.index + 1]
   <header class="reader-title">
     <RouterLink :to="bookPath">← 返回目录</RouterLink>
     <h1>{{ lesson.number }} · {{ lesson.title }}</h1>
-    <a :href="'https://www.bilibili.com/video/BV193JS62EPF/?p=' + (index + 1)">宋浩老师 · 回看原课 ↗</a> <span class="muted">{{ lesson.duration }}</span>
+    <a :href="'https://www.bilibili.com/video/BV193JS62EPF/?p=' + (index + 1)">宋浩 · 回看原课 ↗</a> <span class="muted">{{ lesson.duration }}</span>
   </header>
   <div class="reader-grid">
     <nav class="outline" aria-label="本课鸟瞰图" @keydown.esc="closeOutline">

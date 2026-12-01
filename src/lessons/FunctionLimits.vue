@@ -6,8 +6,9 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
 <article class="lesson-body">
   <section id="infinity">
     <h2>从 1/n 到 1/x · 无穷远处的极限</h2>
-    <p>上一课在横轴上取 1、2、3、…，看数列 1/n 的高度趋近哪里。老师把它换成函数 1/x。现在 10 和 11 之间的每一个实数也要算进去。只要 x 足够大，整段曲线都能贴近高度 0。<a :href="replay(96)">01:36 板书</a></p>
-    <p class="definition"><b>ε–X 定义</b>　写作 lim<sub>x→+∞</sub> f(x) = A。任给误差 ε &gt; 0，都能找到 X &gt; 0，使定义域内所有 x &gt; X 都满足 |f(x) − A| &lt; ε。<a :href="replay(450)">07:30 定义</a></p>
+    <p>上一课在横轴上取 1、2、3、…，看数列 1/n 的高度趋近哪里。把 n 换成实变量 x，就得到函数 1/x。现在 10 和 11 之间的每一个实数也要算进去。只要 x 足够大，整段曲线都能贴近高度 0。<a :href="replay(96)">01:36 板书</a></p>
+    <figure class="example-plot"><img src="../assets/plots/reciprocal-samples.svg" alt="圆点只在正整数处，曲线经过这些点并填满它们之间的横坐标。"><figcaption>从左往右读，点和曲线都靠近横轴。比如 x = 2.5 时，函数还有高度 0.4，数列在这个横坐标上没有项。</figcaption></figure>
+<p class="definition"><b>ε–X 定义</b>　写作 lim<sub>x→+∞</sub> f(x) = A。任给误差 ε &gt; 0，都能找到 X &gt; 0，使定义域内所有 x &gt; X 都满足 |f(x) − A| &lt; ε。<a :href="replay(450)">07:30 定义</a></p>
     <p>拿 1/x 验算。要使它离 0 小于 0.01，取 x &gt; 100 就行。换成任意 ε &gt; 0，取 X = 1/ε，同一个证明仍然成立。</p>
     <table>
       <thead><tr><th>横轴怎样走</th><th>定义检查哪些 x</th><th>板书例子</th></tr></thead>
@@ -23,7 +24,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
 
   <section id="epsilon-delta">
     <h2>靠近一个点 · ε–δ 定义</h2>
-    <p>现在把横轴上的目标固定为 x₀。你先在纵轴指定容许误差 ε，我要在横轴找出半径 δ，保证 x 从任意一侧靠近 x₀ 时，函数值都落在你指定的区间里。</p>
+    <p>现在把横轴上的目标固定为 x₀。先在纵轴指定容许误差 ε，再在横轴找出半径 δ，使 x 从任意一侧靠近 x₀ 时，函数值都落在指定的误差带内。</p>
     <p class="definition"><b>lim<sub>x→x₀</sub> f(x) = A</b>　任给 ε &gt; 0，都存在 δ &gt; 0，使定义域内每个满足 0 &lt; |x − x₀| &lt; δ 的 x，都有 |f(x) − A| &lt; ε。这里假定定义域中有点可以任意接近 x₀。<a :href="replay(1026)">17:06 定义</a></p>
     <p><b>横着读</b>　x 落在 (x₀ − δ, x₀ + δ) 里，挖掉正中间的 x₀。<br><b>竖着读</b>　|f(x) − A| &lt; ε 等价于 A − ε &lt; f(x) &lt; A + ε。A 是目标高度，绝对值量的是距离。<a :href="replay(1237)">20:37 几何意义</a></p>
   </section>
@@ -40,11 +41,25 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
     <h2>例 2、3 · 从曲线读极限</h2>
     <table><thead><tr><th>课堂原题</th><th>在图上看哪里</th></tr></thead><tbody>
       <tr><th>例 2　三角函数</th><td>x → x₀ 时，sin x → sin x₀，cos x → cos x₀。在横轴选定 x₀，沿曲线从两侧靠近，读到同一个高度。<a :href="replay(1658)">27:38 正弦图</a></td></tr>
-      <tr><th>例 3　指数函数</th><td>x → 0 时，a<sup>x</sup> → 1（a &gt; 0，a ≠ 1）。老师并排画 e<sup>x</sup> 与 e<sup>−x</sup>，一条递增、一条递减，都经过 (0, 1)。<a :href="replay(1750)">29:10 两张图</a></td></tr>
+      <tr><th>例 3　指数函数</th><td>x → 0 时，a<sup>x</sup> → 1（a &gt; 0，a ≠ 1）。观察 e<sup>x</sup> 与 e<sup>−x</sup>，一条递增、一条递减，都经过 (0, 1)。<a :href="replay(1750)">29:10 两张图</a></td></tr>
     </tbody></table>
+    <div class="point-pair">
+    <figure class="example-plot"><img src="../assets/plots/limits-trig.svg" alt="竖线 x=π/6 与正弦、余弦两条曲线相交，分别标出两种高度。"><figcaption>例 2 取 x₀ = π/6。沿正弦曲线从两侧走到竖线，读到 1/2；沿余弦曲线走，读到 √3/2。</figcaption></figure>
+<figure class="example-plot"><img src="../assets/plots/limits-exponential.svg" alt="递增和递减的两条指数曲线相交于 (0,1)。"><figcaption>例 3 沿实线 eˣ 或虚线 e⁻ˣ 走向纵轴，两侧最终都靠近高度 1。</figcaption></figure>
+    </div>
     <details><summary>例 2 怎样写成 ε–δ 证明？</summary><p>以正弦为例，角用弧度表示。由和差化积与 |sin t| ≤ |t|，得到 |sin x − sin x₀| = 2|cos((x+x₀)/2) sin((x−x₀)/2)| ≤ |x−x₀|。取 δ = ε 即可。余弦作差后，把前一个因子换成 |sin((x+x₀)/2)|，同样至多为 1。</p></details>
-    <p>老师接着单独改了 x = 1 处的函数值。附近的曲线仍趋于高度 1，即使把正中间的点移到高度 2，极限也仍是 1。原因就在定义的 <b>0 &lt; |x − 1|</b>。<a :href="replay(1886)">31:26 板书</a></p>
   </section>
+
+  <section id="point-value">
+    <h2>改动一个点，会改变极限吗？</h2>
+    <p>在 x = 1 处读两个量。求 f(1) 时，看竖线 x = 1 上的实心点；求极限时，沿两侧的曲线靠近这条竖线，读趋近的高度。<a :href="replay(1886)">31:26 板书</a></p>
+  <p>图中用直线和抛物线分别举例，箭头表示从两侧靠近。</p>
+<div class="point-pair">
+<figure class="example-plot"><img src="../assets/plots/point-undefined.svg" alt="直线 y=x 在 (1,1) 处挖空，两边的箭头都指向这个空心点。"><figcaption>① x ≠ 1 时 f(x) = x，x = 1 时没有定义。空心圆表示这点没有取到；从左右沿直线靠近，极限仍是 1。</figcaption></figure>
+<figure class="example-plot"><img src="../assets/plots/point-redefined.svg" alt="抛物线 y=x² 在 (1,1) 处空心，同一竖线上 (1,2) 是实心点，两侧的曲线都趋向高度 1。"><figcaption>② x ≠ 1 时 f(x) = x²，另规定 f(1) = 2。沿抛物线走向空心圆，两侧都趋于 1；恰好取 x = 1 时，读上方实心点，函数值为 2。</figcaption></figure>
+</div>
+<p><b>用数字检查第二幅图。</b> 从左取 x = 0.99，得 0.9801；从右取 x = 1.01，得 1.0201。继续缩小距离时，|x² − 1| = |x − 1| · |x + 1|，前一项趋于 0，后一项趋于 2，所以 x² 趋于 1。定义中的 0 &lt; |x − 1| 排除了 x = 1，所以单独规定的 f(1) = 2 不参与极限计算。</p>
+</section>
 
   <section id="one-sided">
     <h2>单侧极限 · 例 4 的分段函数</h2>
@@ -62,33 +77,34 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
 
   <section id="properties">
     <h2>函数极限的性质</h2>
-    <p>老师把趋近方式列成六种：+∞、−∞、∞、x₀⁺、x₀⁻、x₀。选定同一种趋近方式，以下性质都适用。“最终”在有限点附近指 x 足够靠近目标点，在无穷远处指 x 走得足够远。<a :href="replay(2445)">40:45 板书</a></p>
+    <p>趋近方式共有六种：+∞、−∞、∞、x₀⁺、x₀⁻、x₀。选定同一种趋近方式，以下性质都适用。“最终”在有限点附近指 x 足够靠近目标点，在无穷远处指 x 走得足够远。<a :href="replay(2445)">40:45 板书</a></p>
     <table><thead><tr><th>性质</th><th>怎样使用</th></tr></thead><tbody>
       <tr><th>唯一性</th><td>同一趋近方式下，若极限存在，只能有一个值。</td></tr>
       <tr><th>局部有界性</th><td>若极限 A 有限，取 ε = 1，最终就有 |f(x)| &lt; |A| + 1。<a :href="replay(2519)">41:59 板书</a></td></tr>
       <tr><th>局部保号性</th><td>若 A &gt; 0，取 ε = A/2，最终 f(x) &gt; A/2 &gt; 0。反过来，若最终 f(x) &gt; 0 且极限存在，只能推出 A ≥ 0。<a :href="replay(2679)">44:39 板书</a></td></tr>
-      <tr><th>保不等式性</th><td>若最终 f(x) ≤ g(x) 且两极限都存在，则它们的极限也按 ≤ 排列。板书中 1/(x²+1) &lt; 1/x²，但 x → +∞ 时两者都趋于 0。<a :href="replay(2816)">46:56 反例看严格小于号</a></td></tr>
+      <tr><th>保不等式性</th><td>若最终 f(x) ≤ g(x) 且两极限都存在，则它们的极限也按 ≤ 排列。例如 1/(x²+1) &lt; 1/x²，但 x → +∞ 时两者都趋于 0。<a :href="replay(2816)">46:56 反例看严格小于号</a></td></tr>
     </tbody></table>
   </section>
 
   <section id="heine">
     <h2>海涅定理 · 用数列检验函数极限</h2>
     <p class="definition">lim<sub>x→x₀</sub> f(x) = A，当且仅当对<b>每一列</b>趋于 x₀ 的定义域内的点 xₙ（xₙ ≠ x₀），都有 f(xₙ) → A。<a :href="replay(2958)">49:18 定理</a></p>
-    <p>老师问：x → 0 时，sin(1/x) 有没有极限？挑两列都从右边趋于 0 的输入，让正弦里的角分别落在零点和波峰上。<a :href="replay(3169)">52:49 课堂图</a></p>
+    <p>x → 0 时，sin(1/x) 有没有极限？挑两列都从右边趋于 0 的输入，让正弦里的角分别落在零点和波峰上。<a :href="replay(3169)">52:49 课堂图</a></p>
     <table><thead><tr><th>输入怎样选（n ≥ 1）</th><th>函数值怎样走</th></tr></thead><tbody>
       <tr><th>xₙ = 1/(nπ)</th><td>sin(nπ) = 0，恒在零点。</td></tr>
       <tr><th>xₙ = 1/(2nπ + π/2)</th><td>sin(2nπ + π/2) = 1，恒在波峰。</td></tr>
     </tbody></table>
     <figure><img src="../assets/plots/limit-oscillation.svg" alt="在 sin(1/x) 靠近 0 的一段曲线上，圆点在高度 0，三角标记在高度 1。">
       <figcaption>课堂例题图解 · 沿横轴向左读，两列标记都逼近 0，高度却始终不同。两列反例就足以否定同一个极限。<a :href="replay(3306)">55:06 板书</a></figcaption></figure>
-    <p>收尾时老师把同一思路用在 sin x 上。让输入取 nπ 和 2nπ + π/2，两列都趋于 +∞，输出仍分别等于 0 和 1，所以 sin x 在 +∞ 处也没有极限。<a :href="replay(3415)">56:55 板书</a></p>
+    <p>同一方法也能检验 sin x 在无穷远处的极限。让输入取 nπ 和 2nπ + π/2，两列都趋于 +∞，输出仍分别等于 0 和 1，所以 sin x 在 +∞ 处也没有极限。<a :href="replay(3415)">56:55 板书</a></p>
   </section>
 
   <section id="programming">
     <h2>程序应用 · 动画切换时位置会跳变吗？</h2>
     <p>做一段两秒的位移动画。前一秒以每秒 100 像素向右走，后一秒减速到每秒 40 像素。第二段该从哪儿画起，才能让物体在切换时保持位置连续？</p>
     <p>第一段 p(t) = 100t，靠近第 1 秒时位置趋于 100。第二段从 100 像素接着走，写成 p(t) = 100 + 40(t − 1)，它的右极限也是 100，切换时的实际位置 p(1) 同样为 100。如果漏掉开头的 100，右极限就变成 0，画面会突然跳回起点。</p>
-    <details><summary>运行 Python，查看切换前后三帧</summary>
+    <figure class="example-plot"><img src="../assets/plots/keyframe-position.svg" alt="连续方案的两段在第 1 秒的 100 像素处接上。虚线方案却从 0 像素重新出发。"><figcaption>读 t = 1 两侧。实线的斜率改变，但位置在 100 像素处接上。若第二段采用虚线，右侧位置会从 0 像素开始。</figcaption></figure>
+<details><summary>运行 Python，查看切换前后三帧</summary>
       <pre><code>def position(t):
     if t &lt; 1:
         return 100 * t
@@ -103,6 +119,8 @@ for t in (0.99, 1.00, 1.01):
 </template>
 
 <style scoped>
+.point-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); max-width: 590px; gap: 12px; }
+.point-pair figure { margin: 0; }
 section { padding: 23px 0; border-bottom: 1px solid var(--line); }
 h2 { margin: 0 0 10px; font-size: 25px; line-height: 1.4; }
 p { margin: 8px 0; }

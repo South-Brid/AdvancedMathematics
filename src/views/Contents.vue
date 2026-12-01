@@ -4,7 +4,7 @@ import { bookPath, lessons } from '../course'
 </script>
 <template>
   <div class="catalog">
-    <aside><BookCover /><p class="muted">宋浩老师 · 3.0 版</p></aside>
+    <aside><BookCover /><p class="muted">宋浩 · 3.0 版</p></aside>
     <div><div class="page-title"><h1>高等数学</h1></div>
       <div class="contents-title"><h2>目录</h2><span>共 {{ lessons.length }} 课</span></div>
       <RouterLink v-for="lesson in lessons" :key="lesson.slug" :to="bookPath + '/' + lesson.slug" class="chapter">
