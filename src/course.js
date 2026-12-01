@@ -2,6 +2,7 @@ import Sets from './lessons/Sets.vue'
 import Functions from './lessons/Functions.vue'
 import Limits from './lessons/Limits.vue'
 import FunctionLimits from './lessons/FunctionLimits.vue'
+import Infinitesimals from './lessons/Infinitesimals.vue'
 
 export const bookPath = '/books/advanced-mathematics'
 export const lessons = [
@@ -24,5 +25,10 @@ export const lessons = [
     slug: 'function-limits', number: '第四课', title: '函数的极限', duration: '57:05',
     description: '无穷远处的极限、ε–δ 定义、左右极限与海涅定理',
     component: FunctionLimits,
+  },
+  {
+    slug: 'infinitesimals', number: '第五课', title: '无穷小与无穷大', duration: '30:19',
+    description: '无穷小的和与积、极限与误差、无穷大及倒数关系',
+    component: Infinitesimals,
   },
 ]
