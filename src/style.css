@@ -76,3 +76,5 @@ a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-of
 }
 .theorem > h3 { margin: 0 0 3px; font-size: 1.05rem; color: var(--accent, #a64f38); }
 .theorem > p { margin: 0; }
+
+math:has(mfrac) { math-style: normal; font-size: 1em; margin-inline: .08em; }

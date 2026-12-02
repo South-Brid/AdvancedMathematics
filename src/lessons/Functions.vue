@@ -31,20 +31,20 @@
 <p>加、减、乘都取两个函数定义域的交集。做除法，还要删去使分母等于 0 的输入。<a class="time" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1225">板书 20:25</a></p>
 <p>复合函数 y = f(g(x)) 要过两道关：先能算出 g(x)，再确认这个输出属于 f 的定义域。例如，sin u 接受任意实数 u，而 √u 要求 u ≥ 0。</p>
 <table><thead><tr><th>课堂例子</th><th>从里往外走</th><th>输入条件</th></tr></thead><tbody>
-<tr><td>sin((x²+1)/2)</td><td>x → (x²+1)/2 → sin</td><td>x ∈ ℝ。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1339">22:19</a></td></tr>
+<tr><td>sin(<math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></math>)</td><td>x → <math><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></math> → sin</td><td>x ∈ ℝ。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1339">22:19</a></td></tr>
 <tr><td>√(−1−x²)</td><td>先算 −1−x²，再试着开平方。</td><td>内层总是负数，没有实数输入可用。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1516">25:16</a></td></tr>
-<tr><td><b>例 4</b>　√(sin x)</td><td>x → sin x → 开平方</td><td>题设 x ∈ [0, π/2]，内层输出在 [0, 1]。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1562">26:02</a></td></tr>
+<tr><td><b>例 4</b>　√(sin x)</td><td>x → sin x → 开平方</td><td>题设 x ∈ [0, <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>]，内层输出在 [0, 1]。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1562">26:02</a></td></tr>
 <tr><td>ln(sin(√x))</td><td>x → √x → sin → ln</td><td>x ≥ 0 且 sin(√x) &gt; 0。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=1647">27:27</a></td></tr>
 </tbody></table>
-<figure class="example-plot"><img src="../assets/plots/compose-sine.svg" alt="从 0 到 π/2 的两条曲线分别表示正弦值和对它开平方后的值。"><figcaption>例 4 取 x = π/6。沿竖线先读出 sin x = 1/2，再读出 √(sin x) = √(1/2)。</figcaption></figure>
+<figure class="example-plot"><img src="../assets/plots/compose-sine.svg" alt="从 0 到 π/2 的两条曲线分别表示正弦值和对它开平方后的值。"><figcaption>例 4 取 x = <math><mfrac><mi>π</mi><mn>6</mn></mfrac></math>。沿竖线先读出 sin x = <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>，再读出 √(sin x) = √(<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>)。</figcaption></figure>
 </section>
 
 <section id="inverse">
 <h2>反函数：从 y 倒推 x</h2>
 <p>若原函数值域中的每个 y 都恰好来自一个 x，则定义 f⁻¹(y) = x。它把值域映回定义域。交换图上各点的两个坐标，原图就关于 y = x 映成反函数图像。</p>
-<p>从 y = 2x 解出 x = y/2，再交换字母写成 y = x/2。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2239">37:19 板书</a></p>
+<p>从 y = 2x 解出 x = <math><mfrac><mi>y</mi><mn>2</mn></mfrac></math>，再交换字母写成 y = <math><mfrac><mi>x</mi><mn>2</mn></mfrac></math>。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2239">37:19 板书</a></p>
 <details><summary>为什么整个抛物线不能直接倒过来？</summary><p>在 ℝ 上，(−1)² 和 1² 都等于 1。倒推会得到两个输入。把平方函数限制到 [0, +∞) 就能唯一倒推。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2450">40:50</a></p></details>
-<table><thead><tr><th>原函数</th><th>倒推并交换记号</th><th>反函数定义域</th></tr></thead><tbody><tr><td>y = 2x − 1</td><td>2x = y + 1，所以 f⁻¹(x) = (x+1)/2。</td><td>ℝ　<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2626">43:46</a></td></tr><tr><td>y = √x</td><td>x = y²，所以 f⁻¹(x) = x²，只取右半支。</td><td>[0, +∞)　<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2718">45:18</a></td></tr><tr><td><b>例 5</b>　y = 2x³ + 1</td><td>x³ = (y−1)/2，所以 f⁻¹(x) = ∛((x−1)/2)。</td><td>ℝ　<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2896">48:16</a></td></tr></tbody></table>
+<table><thead><tr><th>原函数</th><th>倒推并交换记号</th><th>反函数定义域</th></tr></thead><tbody><tr><td>y = 2x − 1</td><td>2x = y + 1，所以 f⁻¹(x) = <math><mfrac><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mn>2</mn></mfrac></math>。</td><td>ℝ　<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2626">43:46</a></td></tr><tr><td>y = √x</td><td>x = y²，所以 f⁻¹(x) = x²，只取右半支。</td><td>[0, +∞)　<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2718">45:18</a></td></tr><tr><td><b>例 5</b>　y = 2x³ + 1</td><td>x³ = <math><mfrac><mrow><mi>y</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></math>，所以 f⁻¹(x) = ∛(<math><mfrac><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></mfrac></math>)。</td><td>ℝ　<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=2896">48:16</a></td></tr></tbody></table>
 <figure><img data-plot="root" src="../assets/plots/root.svg" alt="平方根及其反函数右半支平方曲线关于 y 等于 x 对称。"><figcaption>(4, 2) 在 y = √x 上，(2, 4) 就在反函数上。</figcaption></figure>
 <p>例 5 的关键一步是开立方：2x³ = y−1，因此每一个实数 y 都恰好对应一个实数 x。交换记号后，反函数的输入仍可取遍 ℝ。</p>
 <figure class="example-plot"><img src="../assets/plots/inverse-cubic.svg" alt="三次函数与它的反函数关于虚线 y=x 互为镜像，标出互换的 (0,1) 和 (1,0)。"><figcaption>例 5　原函数把 0 送到 1，反函数把 1 送回 0。将 (0, 1) 关于虚线 y = x 翻过去，恰好落在 (1, 0)。</figcaption></figure>
@@ -53,36 +53,36 @@
 <section id="properties">
 <h2>有界性、单调性与反函数的单调性</h2>
 <p>先用两条水平线夹住 sin x：−1 ≤ sin x ≤ 1。改看 eˣ，沿横轴向右总能超过给定的上界。有界性也取决于所选的区间。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3170">52:50 板书</a></p>
-<h3>有界</h3><p>在指定范围内，找一个固定的 M &gt; 0，使所有 |f(x)| ≤ M。上下界都要有。</p><p><b>板书</b>　1/x 在 (1, 2) 上介于 1/2 和 1 之间；在 (0, 1] 上，x 越靠近 0，函数值能越大。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3483">58:03</a></p>
+<h3>有界</h3><p>在指定范围内，找一个固定的 M &gt; 0，使所有 |f(x)| ≤ M。上下界都要有。</p><p><b>板书</b>　<math><mfrac><mn>1</mn><mi>x</mi></mfrac></math> 在 (1, 2) 上介于 <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> 和 1 之间；在 (0, 1] 上，x 越靠近 0，函数值能越大。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3483">58:03</a></p>
 <h3>单调</h3><p>同一区间任取 x₁ &lt; x₂，比 f(x₁) 和 f(x₂)。</p>
 <div class="theorem">
 <h3>定理 · 严格单调函数的反函数</h3>
 <p>若 f 在区间 I 上严格单调，则它在值域 f(I) 上有反函数。f 严格递增时，反函数也严格递增；严格递减时，反函数也严格递减。</p>
 </div>
 <p>在 ℝ 上，x³ 严格递增，因此每个输出都能唯一倒推，反函数 ∛x 也严格递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3615">60:15</a></p>
-<figure class="example-plot"><img src="../assets/plots/bounded-reciprocal.svg" alt="1/x 靠近 0 时急剧升高，而在 1 和 2 之间保持在高度 1/2 与 1 之间。"><figcaption>沿曲线从 2 往左读。在 (1, 2) 内，1/2 &lt; 1/x &lt; 1；进入 (0, 1] 后，x 取 1/10、1/100，函数值就达到 10、100，并能继续增大。</figcaption></figure>
+<figure class="example-plot"><img src="../assets/plots/bounded-reciprocal.svg" alt="1/x 靠近 0 时急剧升高，而在 1 和 2 之间保持在高度 1/2 与 1 之间。"><figcaption>沿曲线从 2 往左读。在 (1, 2) 内，<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math> &lt; <math><mfrac><mn>1</mn><mi>x</mi></mfrac></math> &lt; 1；进入 (0, 1] 后，x 取 <math><mfrac><mn>1</mn><mn>10</mn></mfrac></math>、<math><mfrac><mn>1</mn><mn>100</mn></mfrac></math>，函数值就达到 10、100，并能继续增大。</figcaption></figure>
 </section>
 
 <section id="trig">
 <h2>例 6 · 在单调区间上取反函数</h2>
-<p>sin x 在整条实轴上会反复取到同一个值。截取 [−π/2, π/2] 这一段，把每个正弦值对应到唯一的角；余弦则选 [0, π] 上递减的那一段。</p>
-<p><b>arcsin x</b>　输入 [−1, 1]，角度落在 [−π/2, π/2]，函数递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3826">63:46</a></p>
+<p>sin x 在整条实轴上会反复取到同一个值。截取 [−<math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>, <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>] 这一段，把每个正弦值对应到唯一的角；余弦则选 [0, π] 上递减的那一段。</p>
+<p><b>arcsin x</b>　输入 [−1, 1]，角度落在 [−<math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>, <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>]，函数递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3826">63:46</a></p>
 <p><b>arccos x</b>　输入 [−1, 1]，角度落在 [0, π]，函数递减。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=3917">65:17</a></p>
-<details><summary>怎样计算 arcsin(1/2)？</summary><p>sin(π/6) = 1/2，且 π/6 在 [−π/2, π/2] 里，所以答案是 π/6。5π/6 的正弦也等于 1/2，但它超出主值范围。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4008">66:48</a></p></details>
-<p>arccos 0 = π/2，arccos 1 = 0。把所得角度代回 cos，就能检验。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4116">68:36 板书</a></p>
-<p><b>arctan x</b>　输入 ℝ，角度落在 (−π/2, π/2)，函数递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4367">72:47</a></p>
-<p>arctan 1 = π/4，arctan(√3/3) = π/6。x 向正无穷增大时，arctan x 接近 π/2，但取不到它。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4384">73:04 板书</a></p>
+<details><summary>怎样计算 arcsin(<math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>)？</summary><p>sin(<math><mfrac><mi>π</mi><mn>6</mn></mfrac></math>) = <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>，且 <math><mfrac><mi>π</mi><mn>6</mn></mfrac></math> 在 [−<math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>, <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>] 里，所以答案是 <math><mfrac><mi>π</mi><mn>6</mn></mfrac></math>。<math><mfrac><mrow><mn>5</mn><mi>π</mi></mrow><mn>6</mn></mfrac></math> 的正弦也等于 <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>，但它超出主值范围。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4008">66:48</a></p></details>
+<p>arccos 0 = <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>，arccos 1 = 0。把所得角度代回 cos，就能检验。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4116">68:36 板书</a></p>
+<p><b>arctan x</b>　输入 ℝ，角度落在 (−<math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>, <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>)，函数递增。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4367">72:47</a></p>
+<p>arctan 1 = <math><mfrac><mi>π</mi><mn>4</mn></mfrac></math>，arctan(<math><mfrac><msqrt><mn>3</mn></msqrt><mn>3</mn></mfrac></math>) = <math><mfrac><mi>π</mi><mn>6</mn></mfrac></math>。x 向正无穷增大时，arctan x 接近 <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>，但取不到它。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4384">73:04 板书</a></p>
 <p><b>arccot x</b>　输入 ℝ，角度落在 (0, π)，按本课约定，函数递减。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4515">75:15</a></p>
 <figure style="max-width:620px"><img data-plot="trig" src="../assets/plots/trig.svg" alt="反正弦递增、反余弦递减，均含两端点。反正切递增、反余切递减，曲线两端趋向水平渐近线。"><figcaption>实心点表示能取到的端点。下排虚线是水平渐近线，对应主值区间的开端点。</figcaption></figure>
 </section>
 
 <section id="parity">
 <h2>奇偶性与周期性</h2>
-<h3>奇偶</h3><p>先看定义域是否关于 0 对称。奇函数满足 f(−x) = −f(x)，图像关于原点对称；偶函数满足 f(−x) = f(x)，关于纵轴对称。</p><p><b>板书</b>　sin x 是奇函数，1/(1+x²) 是偶函数。若奇函数在 0 有定义，则 f(0) = 0。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4726">78:46</a></p>
+<h3>奇偶</h3><p>先看定义域是否关于 0 对称。奇函数满足 f(−x) = −f(x)，图像关于原点对称；偶函数满足 f(−x) = f(x)，关于纵轴对称。</p><p><b>板书</b>　sin x 是奇函数，<math><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></mfrac></math> 是偶函数。若奇函数在 0 有定义，则 f(0) = 0。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4726">78:46</a></p>
 <details><summary>奇偶运算速记</summary><p>在共同的对称定义域上，奇 + 奇仍为奇，偶 + 偶仍为偶。奇 × 奇为偶，奇 × 偶为奇，偶 × 偶为偶。复合时从内向外代入 −x，例如奇函数套奇函数仍为奇。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=4846">80:46</a></p></details>
 <p>若奇函数在 0 有定义，令 x = 0 得 f(0) = −f(0)，于是 f(0) = 0。<a class="source" href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5028">83:48 板书</a></p>
 <h3>周期</h3><p>平移 T &gt; 0 后定义域和函数值都重复。若存在最小的正周期，通常把它称作周期。</p><p><b>板书</b>　sin x 的最小正周期为 2π，tan x 的为 π；常数函数的任意正数都是周期。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5206">86:46</a></p>
-<details><summary>反例 · 有周期，却没有最小正周期</summary><p>狄利克雷函数在有理数处取 1，在无理数处取 0。加上任意正有理数 T，都不改变有理性，因此 T 是周期。T/2 仍是正有理数，还能更小。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5388">89:48</a></p></details>
+<details><summary>反例 · 有周期，却没有最小正周期</summary><p>狄利克雷函数在有理数处取 1，在无理数处取 0。加上任意正有理数 T，都不改变有理性，因此 T 是周期。<math><mfrac><mi>T</mi><mn>2</mn></mfrac></math> 仍是正有理数，还能更小。<a href="https://www.bilibili.com/video/BV193JS62EPF/?p=2&amp;t=5388">89:48</a></p></details>
 <figure class="example-plot"><img src="../assets/plots/symmetry-period.svg" alt="正弦绕原点对称，两个相邻波峰相隔 2π；虚线 1/(1+x²) 关于纵轴对称。"><figcaption>实线绕原点转半圈后重合，相邻波峰的横坐标相差 2π。虚线在 x 和 −x 处等高，左右两半关于纵轴对称。</figcaption></figure>
 </section>
 
@@ -103,7 +103,7 @@
 <h2>程序应用</h2>
 <h3>点击画布时，鼠标点在原图哪里？</h3>
 <p>图片编辑器把原图放大 2 倍，再向右平移 40 像素。绘制时，原图横坐标 100 显示在画布的 240；点击 240 时，选区工具要找回原图的 100。这两个方向恰好是一对反函数。</p>
-<p class="math">绘制：x ↦ 2x + 40　　点击：u ↦ (u − 40)/2</p>
+<p class="math">绘制：x ↦ 2x + 40　　点击：u ↦ <math><mfrac><mrow><mi>u</mi><mo>−</mo><mn>40</mn></mrow><mn>2</mn></mfrac></math></p>
 <details><summary>看 Python 怎样把坐标还原</summary>
 <pre class="example-code"><code>def to_canvas(x):
     return 2 * x + 40
