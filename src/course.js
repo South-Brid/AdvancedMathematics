@@ -3,6 +3,7 @@ import Functions from './lessons/Functions.vue'
 import Limits from './lessons/Limits.vue'
 import FunctionLimits from './lessons/FunctionLimits.vue'
 import Infinitesimals from './lessons/Infinitesimals.vue'
+import LimitRules from './lessons/LimitRules.vue'
 
 export const bookPath = '/books/advanced-mathematics'
 export const lessons = [
@@ -32,5 +33,10 @@ export const lessons = [
     slug: 'infinitesimals', number: '第五课', title: '无穷小与无穷大', duration: '30:19',
     description: '无穷小的和与积、极限与误差、无穷大及倒数关系',
     component: Infinitesimals,
+  },
+  {
+    slug: 'limit-rules', number: '第六课', title: '极限的运算法则', duration: '46:32',
+    description: '四则运算、因式分解与约分、有理化、最高次项与复合函数',
+    component: LimitRules,
   },
 ]
