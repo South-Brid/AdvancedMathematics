@@ -21,7 +21,7 @@ const intervalName = computed(() => {
 <p>ℕ⁺ 是正整数集，ℕ 在本课中还包含 0，ℤ 包含所有整数。ℚ 中的数可写成两个整数之比，分母非零。ℝ 包含有理数和无理数。</p>
 <figure><div class="board">
 <div class="layer"><b>ℝ</b> 实数 <small>√2，π</small>
-  <div class="layer"><b>ℚ</b> 有理数 <small><math><mfrac><mn>1</mn><mn>2</mn></mfrac></math></small>
+  <div class="layer"><b>ℚ</b> 有理数 <small><MathFormula tex="\frac{1}{2}" /></small>
     <div class="layer"><b>ℤ</b> 整数 <small>−3</small>
       <div class="layer"><b>ℕ</b> 自然数 <small>0</small>
         <div class="layer"><b>ℕ⁺</b> 正整数 <small>1，2，…</small></div>
@@ -30,7 +30,7 @@ const intervalName = computed(() => {
   </div>
 </div></div>
 <figcaption class="caption">外框包含内框。比如 −3 同时落在 ℤ、ℚ 和 ℝ 里。</figcaption></figure>
-<p class="caption"><strong>课堂例</strong>　1.2 = <math><mfrac><mn>6</mn><mn>5</mn></mfrac></math>，0.333… = <math><mfrac><mn>1</mn><mn>3</mn></mfrac></math>。一个有限，一个无限循环，都能写成整数之比，所以都是有理数。</p>
+<p class="caption"><strong>课堂例</strong>　1.2 = <MathFormula tex="\frac{6}{5}" />，0.333… = <MathFormula tex="\frac{1}{3}" />。一个有限，一个无限循环，都能写成整数之比，所以都是有理数。</p>
 <a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=125">回看有理数板书 · 02:05</a>
 </section>
 

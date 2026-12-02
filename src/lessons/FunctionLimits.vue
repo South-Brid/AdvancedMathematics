@@ -6,32 +6,32 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
 <article class="lesson-body">
   <section id="infinity">
     <h2>从数列到函数 · 无穷远处的极限</h2>
-    <p>上一课在横轴上取 1、2、3、…，看数列 <math><mfrac><mn>1</mn><mi>n</mi></mfrac></math> 的高度趋近哪里。把 n 换成实变量 x，就得到函数 <math><mfrac><mn>1</mn><mi>x</mi></mfrac></math>。现在 10 和 11 之间的每一个实数也要算进去。只要 x 足够大，整段曲线都能贴近高度 0。<a :href="replay(96)">01:36 板书</a></p>
+    <p>上一课在横轴上取 1、2、3、…，看数列 <MathFormula tex="\frac{1}{n}" /> 的高度趋近哪里。把 n 换成实变量 x，就得到函数 <MathFormula tex="\frac{1}{x}" />。现在 10 和 11 之间的每一个实数也要算进去。只要 x 足够大，整段曲线都能贴近高度 0。<a :href="replay(96)">01:36 板书</a></p>
     <figure class="example-plot"><img src="../assets/plots/reciprocal-samples.svg" alt="圆点只在正整数处，曲线经过这些点并填满它们之间的横坐标。"><figcaption>从左往右读，点和曲线都靠近横轴。比如 x = 2.5 时，函数还有高度 0.4，数列在这个横坐标上没有项。</figcaption></figure>
-<p class="definition"><b>ε–X 定义</b>　写作 lim<sub>x→+∞</sub> f(x) = A。任给误差 ε &gt; 0，都能找到 X &gt; 0，使定义域内所有 x &gt; X 都满足 |f(x) − A| &lt; ε。<a :href="replay(450)">07:30 定义</a></p>
-    <p>拿 <math><mfrac><mn>1</mn><mi>x</mi></mfrac></math> 验算。要使它离 0 小于 0.01，取 x &gt; 100 就行。换成任意 ε &gt; 0，取 X = <math><mfrac><mn>1</mn><mi>ε</mi></mfrac></math>，同一个证明仍然成立。</p>
+<p class="definition"><b>ε–X 定义</b>　写作 <MathFormula tex="\lim\limits_{x\to +\infty}" /> f(x) = A。任给误差 ε &gt; 0，都能找到 X &gt; 0，使定义域内所有 x &gt; X 都满足 |f(x) − A| &lt; ε。<a :href="replay(450)">07:30 定义</a></p>
+    <p>拿 <MathFormula tex="\frac{1}{x}" /> 验算。要使它离 0 小于 0.01，取 x &gt; 100 就行。换成任意 ε &gt; 0，取 X = <MathFormula tex="\frac{1}{\varepsilon}" />，同一个证明仍然成立。</p>
     <table>
       <thead><tr><th>横轴怎样走</th><th>定义检查哪些 x</th><th>板书例子</th></tr></thead>
       <tbody>
-        <tr><th>x → +∞</th><td>x &gt; X</td><td><math><mfrac><mn>1</mn><mi>x</mi></mfrac></math> → 0</td></tr>
+        <tr><th>x → +∞</th><td>x &gt; X</td><td><MathFormula tex="\frac{1}{x}" /> → 0</td></tr>
         <tr><th>x → −∞</th><td>x &lt; −X</td><td>e<sup>x</sup> → 0</td></tr>
-        <tr><th>x → ∞</th><td>|x| &gt; X，两端都查</td><td><math><mfrac><mn>1</mn><mi>x</mi></mfrac></math>、<math><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></math> 的两端都趋于 0</td></tr>
+        <tr><th>x → ∞</th><td>|x| &gt; X，两端都查</td><td><MathFormula tex="\frac{1}{x}" />、<MathFormula tex="\frac{1}{x^{2}}" /> 的两端都趋于 0</td></tr>
       </tbody>
     </table>
     <figure><img src="../assets/plots/limit-arctan.svg" alt="反正切曲线向右逼近 π/2，向左逼近负 π/2。">
-      <figcaption>课堂图解 · arctan x 在右端趋于 <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>，在左端趋于 −<math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>。两端高度不同，所以 x → ∞ 时没有共同极限。<a :href="replay(798)">13:18 板书</a></figcaption></figure>
+      <figcaption>课堂图解 · arctan x 在右端趋于 <MathFormula tex="\frac{\pi}{2}" />，在左端趋于 −<MathFormula tex="\frac{\pi}{2}" />。两端高度不同，所以 x → ∞ 时没有共同极限。<a :href="replay(798)">13:18 板书</a></figcaption></figure>
   </section>
 
   <section id="epsilon-delta">
     <h2>靠近一个点 · ε–δ 定义</h2>
     <p>现在把横轴上的目标固定为 x₀。先在纵轴指定容许误差 ε，再在横轴找出半径 δ，使 x 从任意一侧靠近 x₀ 时，函数值都落在指定的误差带内。</p>
-    <p class="definition"><b>lim<sub>x→x₀</sub> f(x) = A</b>　任给 ε &gt; 0，都存在 δ &gt; 0，使定义域内每个满足 0 &lt; |x − x₀| &lt; δ 的 x，都有 |f(x) − A| &lt; ε。这里假定定义域中有点可以任意接近 x₀。<a :href="replay(1026)">17:06 定义</a></p>
+    <p class="definition"><b><MathFormula tex="\lim\limits_{x\to x_0}" /> f(x) = A</b>　任给 ε &gt; 0，都存在 δ &gt; 0，使定义域内每个满足 0 &lt; |x − x₀| &lt; δ 的 x，都有 |f(x) − A| &lt; ε。这里假定定义域中有点可以任意接近 x₀。<a :href="replay(1026)">17:06 定义</a></p>
     <p><b>横着读</b>　x 落在 (x₀ − δ, x₀ + δ) 里，挖掉正中间的 x₀。<br><b>竖着读</b>　|f(x) − A| &lt; ε 等价于 A − ε &lt; f(x) &lt; A + ε。A 是目标高度，绝对值量的是距离。<a :href="replay(1237)">20:37 几何意义</a></p>
   </section>
 
   <section id="removable-hole">
     <h2>例 1 · 图上缺一个点，怎样证明极限？</h2>
-    <p>求 <math><munder><mo>lim</mo><mrow><mi>x</mi><mo>→</mo><mn>1</mn></mrow></munder><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><mrow><mi>x</mi><mo>−</mo><mn>1</mn></mrow></mfrac></math>。直接代入 1 会得到 <math><mfrac><mn>0</mn><mn>0</mn></mfrac></math>。极限只检查 1 附近且 x ≠ 1 的地方，那里可以约去 x − 1。<a :href="replay(1305)">21:45 原题</a></p>
+    <p>求 <MathFormula tex="\lim\limits_{x\to 1}\frac{x^{2}-1}{x-1}" />。直接代入 1 会得到 <MathFormula tex="\frac{0}{0}" />。极限只检查 1 附近且 x ≠ 1 的地方，那里可以约去 x − 1。<a :href="replay(1305)">21:45 原题</a></p>
     <figure><img src="../assets/plots/limit-hole.svg" alt="直线 y=x+1 在 (1,2) 处为空心点。两条竖线之间的曲线在水平误差带内。">
       <figcaption>课堂例题图解 · 取 ε = 0.2。横坐标在 0.8 与 1.2 之间且 x ≠ 1 时，高度一定在 1.8 与 2.2 之间。<a :href="replay(1379)">22:59 约分与作图</a></figcaption></figure>
     <p><b>按定义证明</b>　任给 ε &gt; 0，取 δ = ε。当 0 &lt; |x − 1| &lt; δ 时，函数等于 x + 1，故 |f(x) − 2| = |x + 1 − 2| = |x − 1| &lt; ε。因此极限等于 2。<a :href="replay(1590)">26:30 板书</a></p>
@@ -44,10 +44,10 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
       <tr><th>例 3　指数函数</th><td>x → 0 时，a<sup>x</sup> → 1（a &gt; 0，a ≠ 1）。观察 e<sup>x</sup> 与 e<sup>−x</sup>，一条递增、一条递减，都经过 (0, 1)。<a :href="replay(1750)">29:10 两张图</a></td></tr>
     </tbody></table>
     <div class="point-pair">
-    <figure class="example-plot"><img src="../assets/plots/limits-trig.svg" alt="竖线 x=π/6 与正弦、余弦两条曲线相交，分别标出两种高度。"><figcaption>例 2 取 x₀ = <math><mfrac><mi>π</mi><mn>6</mn></mfrac></math>。沿正弦曲线从两侧走到竖线，读到 <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math>；沿余弦曲线走，读到 <math><mfrac><msqrt><mn>3</mn></msqrt><mn>2</mn></mfrac></math>。</figcaption></figure>
+    <figure class="example-plot"><img src="../assets/plots/limits-trig.svg" alt="竖线 x=π/6 与正弦、余弦两条曲线相交，分别标出两种高度。"><figcaption>例 2 取 x₀ = <MathFormula tex="\frac{\pi}{6}" />。沿正弦曲线从两侧走到竖线，读到 <MathFormula tex="\frac{1}{2}" />；沿余弦曲线走，读到 <MathFormula tex="\frac{\sqrt{3}}{2}" />。</figcaption></figure>
 <figure class="example-plot"><img src="../assets/plots/limits-exponential.svg" alt="递增和递减的两条指数曲线相交于 (0,1)。"><figcaption>例 3 沿实线 eˣ 或虚线 e⁻ˣ 走向纵轴，两侧最终都靠近高度 1。</figcaption></figure>
     </div>
-    <details><summary>例 2 怎样写成 ε–δ 证明？</summary><p>以正弦为例，角用弧度表示。由和差化积与 |sin t| ≤ |t|，得到 |sin x − sin x₀| = 2|cos(<math><mfrac><mrow><mi>x</mi><mo>+</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><mn>2</mn></mfrac></math>) sin(<math><mfrac><mrow><mi>x</mi><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><mn>2</mn></mfrac></math>)| ≤ |x−x₀|。取 δ = ε 即可。余弦作差后，把前一个因子换成 |sin(<math><mfrac><mrow><mi>x</mi><mo>+</mo><msub><mi>x</mi><mn>0</mn></msub></mrow><mn>2</mn></mfrac></math>)|，同样至多为 1。</p></details>
+    <details><summary>例 2 怎样写成 ε–δ 证明？</summary><p>以正弦为例，角用弧度表示。由和差化积与 |sin t| ≤ |t|，得到 |sin x − sin x₀| = 2|cos(<MathFormula tex="\frac{x+x_{0}}{2}" />) sin(<MathFormula tex="\frac{x-x_{0}}{2}" />)| ≤ |x−x₀|。取 δ = ε 即可。余弦作差后，把前一个因子换成 |sin(<MathFormula tex="\frac{x+x_{0}}{2}" />)|，同样至多为 1。</p></details>
   </section>
 
   <section id="point-value">
@@ -75,7 +75,7 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
         <tr><th>x &gt; 0</th><td>2<sup>x</sup></td><td>从右靠近，趋于 1</td></tr>
       </tbody></table>
     <figure><img src="../assets/plots/limit-sides.svg" alt="抛物线的左半支抵达原点，右侧指数曲线在 (0,1) 处空心。">
-      <figcaption>课堂例题图解 · 左右两支各自有极限，却差了一个单位，所以 lim<sub>x→0</sub> f(x) 不存在。<a :href="replay(2377)">39:37 例 4</a></figcaption></figure>
+      <figcaption>课堂例题图解 · 左右两支各自有极限，却差了一个单位，所以 <MathFormula tex="\lim\limits_{x\to 0}" /> f(x) 不存在。<a :href="replay(2377)">39:37 例 4</a></figcaption></figure>
   </section>
 
   <section id="properties">
@@ -95,29 +95,29 @@ const replay = seconds => 'https://www.bilibili.com/video/BV193JS62EPF/?p=4&t=' 
 <h3>局部保号性</h3>
 <p>若函数极限为正，则函数值最终为正；若极限为负，则函数值最终为负。</p>
 </div>
-<p>若 A &gt; 0，取 ε = <math><mfrac><mi>A</mi><mn>2</mn></mfrac></math>，最终 f(x) &gt; <math><mfrac><mi>A</mi><mn>2</mn></mfrac></math> &gt; 0。反过来，若最终 f(x) &gt; 0 且极限存在，只能推出 A ≥ 0。<a :href="replay(2679)">44:39 板书</a></p>
+<p>若 A &gt; 0，取 ε = <MathFormula tex="\frac{A}{2}" />，最终 f(x) &gt; <MathFormula tex="\frac{A}{2}" /> &gt; 0。反过来，若最终 f(x) &gt; 0 且极限存在，只能推出 A ≥ 0。<a :href="replay(2679)">44:39 板书</a></p>
 <div class="theorem">
 <h3>保不等式性</h3>
 <p>在同一趋近方式下，若 f(x) → A、g(x) → B 且最终 f(x) ≤ g(x)，则 A ≤ B。</p>
 </div>
-<p> <math><mfrac><mn>1</mn><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow></mfrac></math> &lt; <math><mfrac><mn>1</mn><msup><mi>x</mi><mn>2</mn></msup></mfrac></math>，但 x → +∞ 时两者都趋于 0。<a :href="replay(2816)">46:56 反例看严格小于号</a></p>
+<p> <MathFormula tex="\frac{1}{x^{2}+1}" /> &lt; <MathFormula tex="\frac{1}{x^{2}}" />，但 x → +∞ 时两者都趋于 0。<a :href="replay(2816)">46:56 反例看严格小于号</a></p>
   </section>
 
   <section id="heine">
     <h2>海涅定理 · 用数列检验函数极限</h2>
     <div class="theorem">
 <h3>海涅定理</h3>
-<p>设定义域中的点能任意接近 x₀（且异于 x₀）。lim<sub>x→x₀</sub> f(x) = A，当且仅当对<b>每一列</b>趋于 x₀ 的定义域内的点 xₙ（xₙ ≠ x₀），都有 f(xₙ) → A。<a :href="replay(2958)">49:18 定理</a></p>
+<p>设定义域中的点能任意接近 x₀（且异于 x₀）。<MathFormula tex="\lim\limits_{x\to x_0}" /> f(x) = A，当且仅当对<b>每一列</b>趋于 x₀ 的定义域内的点 xₙ（xₙ ≠ x₀），都有 f(xₙ) → A。<a :href="replay(2958)">49:18 定理</a></p>
 </div>
     <p><b>用法</b>　已知函数极限，任选一列合格的输入都能得到相同的输出极限。反过来，要否定函数极限，找两列趋向同一点、输出却趋向不同值的输入就够了。</p>
-    <p>x → 0 时，sin(<math><mfrac><mn>1</mn><mi>x</mi></mfrac></math>) 有没有极限？挑两列都从右边趋于 0 的输入，让正弦里的角分别落在零点和波峰上。<a :href="replay(3169)">52:49 课堂图</a></p>
+    <p>x → 0 时，sin(<MathFormula tex="\frac{1}{x}" />) 有没有极限？挑两列都从右边趋于 0 的输入，让正弦里的角分别落在零点和波峰上。<a :href="replay(3169)">52:49 课堂图</a></p>
     <table><thead><tr><th>输入怎样选（n ≥ 1）</th><th>函数值怎样走</th></tr></thead><tbody>
-      <tr><th>xₙ = <math><mfrac><mn>1</mn><mrow><mi>n</mi><mi>π</mi></mrow></mfrac></math></th><td>sin(nπ) = 0，恒在零点。</td></tr>
-      <tr><th>xₙ = <math><mfrac><mn>1</mn><mrow><mrow><mn>2</mn><mi>n</mi><mi>π</mi></mrow><mo>+</mo><mfrac><mi>π</mi><mn>2</mn></mfrac></mrow></mfrac></math></th><td>sin(2nπ + <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>) = 1，恒在波峰。</td></tr>
+      <tr><th>xₙ = <MathFormula tex="\frac{1}{n\pi}" /></th><td>sin(nπ) = 0，恒在零点。</td></tr>
+      <tr><th>xₙ = <MathFormula tex="\frac{1}{2n\pi +\frac{\pi}{2}}" /></th><td>sin(2nπ + <MathFormula tex="\frac{\pi}{2}" />) = 1，恒在波峰。</td></tr>
     </tbody></table>
     <figure><img src="../assets/plots/limit-oscillation.svg" alt="在 sin(1/x) 靠近 0 的一段曲线上，圆点在高度 0，三角标记在高度 1。">
       <figcaption>课堂例题图解 · 沿横轴向左读，两列标记都逼近 0，高度却始终不同。两列反例就足以否定同一个极限。<a :href="replay(3306)">55:06 板书</a></figcaption></figure>
-    <p>同一方法也能检验 sin x 在无穷远处的极限。让输入取 nπ 和 2nπ + <math><mfrac><mi>π</mi><mn>2</mn></mfrac></math>，两列都趋于 +∞，输出仍分别等于 0 和 1，所以 sin x 在 +∞ 处也没有极限。<a :href="replay(3415)">56:55 板书</a></p>
+    <p>同一方法也能检验 sin x 在无穷远处的极限。让输入取 nπ 和 2nπ + <MathFormula tex="\frac{\pi}{2}" />，两列都趋于 +∞，输出仍分别等于 0 和 1，所以 sin x 在 +∞ 处也没有极限。<a :href="replay(3415)">56:55 板书</a></p>
   </section>
 
   <section id="programming">
