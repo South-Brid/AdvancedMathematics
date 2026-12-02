@@ -24,7 +24,10 @@ onMounted(() => {
   sections = Array.from(content.value.querySelectorAll('article > section[id]'))
   topics.value = sections.map(section => ({
     id: section.id,
-    title: section.querySelector('h2').textContent,
+    title: Array.from(section.querySelector('h2').childNodes, node => ({
+      tex: node.querySelector?.('annotation[encoding="application/x-tex"]')?.textContent,
+      text: node.textContent,
+    })),
   }))
   trackSection()
   window.addEventListener('scroll', trackSection, { passive: true })
@@ -55,7 +58,9 @@ const next = lessons[props.index + 1]
       </button>
       <div id="outline-links" :class="{ expanded }">
         <a v-for="{ id, title } in topics" :key="id" :href="'#' + id"
-          :aria-current="id === current ? 'location' : undefined" @click="closeOutline">{{ title }}</a>
+          :aria-current="id === current ? 'location' : undefined" @click="closeOutline">
+          <template v-for="(part, index) in title" :key="index"><MathFormula v-if="part.tex" :tex="part.tex" /><template v-else>{{ part.text }}</template></template>
+        </a>
       </div>
     </nav>
     <div ref="content" class="reader-content"><component :is="lesson.component" /></div>

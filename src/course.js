@@ -18,12 +18,14 @@ export const lessons = [
   },
   {
     slug: 'limits', number: '第三课', title: '数列的极限', duration: '1:15:05',
-    description: 'ε–N 定义、极限证明、收敛与子列',
+    definition: String.raw`\varepsilon\text{–}N`,
+    description: '定义、极限证明、收敛与子列',
     component: Limits,
   },
   {
     slug: 'function-limits', number: '第四课', title: '函数的极限', duration: '57:05',
-    description: '无穷远处的极限、ε–δ 定义、左右极限与海涅定理',
+    definition: String.raw`\varepsilon\text{–}\delta`,
+    description: '定义、无穷远处的极限、左右极限与海涅定理',
     component: FunctionLimits,
   },
   {

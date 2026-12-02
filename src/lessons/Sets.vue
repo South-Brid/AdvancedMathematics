@@ -11,67 +11,77 @@ const intervalName = computed(() => {
   if (left.value !== right.value) return '半开半闭区间'
   return left.value ? '闭区间' : '开区间'
 })
+
+const intervalTex = computed(() =>
+  String.raw`${left.value ? '[' : '('}1,3${right.value ? ']' : ')'}\iff 1 ${left.value ? '\\le' : '<'} x ${right.value ? '\\le' : '<'} 3`
+)
+const nearTex = computed(() => {
+  const interval = omit.value
+    ? String.raw`(${low.value},2)\cup(2,${high.value})`
+    : String.raw`(${low.value},${high.value})`
+  return String.raw`${omit.value ? '0 < ' : ''}|x-2| < ${radius.value}\iff x\in ${interval}`
+})
 </script>
 
 <template>
 <article class="lesson-body">
 <section id="sets">
 <h2>数集与有理数</h2>
-<p>x ∈ S 表示 x 属于集合 S。A ⊆ B 表示对每个 x ∈ A，都有 x ∈ B。</p>
-<p>ℕ⁺ 是正整数集，ℕ 在本课中还包含 0，ℤ 包含所有整数。ℚ 中的数可写成两个整数之比，分母非零。ℝ 包含有理数和无理数。</p>
+<p><MathFormula tex="x \in S" /> 表示 <MathFormula tex="x" /> 属于集合 <MathFormula tex="S" />。<MathFormula tex="A \subseteq B" /> 表示对每个 <MathFormula tex="x \in A" />，都有 <MathFormula tex="x \in B" />。</p>
+<p><MathFormula tex="\mathbb{N} ^{+}" /> 是正整数集，<MathFormula tex="\mathbb{N}" /> 在本课中还包含 0，<MathFormula tex="\mathbb{Z}" /> 包含所有整数。<MathFormula tex="\mathbb{Q}" /> 中的数可写成两个整数之比，分母非零。<MathFormula tex="\mathbb{R}" /> 包含有理数和无理数。</p>
 <figure><div class="board">
-<div class="layer"><b>ℝ</b> 实数 <small>√2，π</small>
-  <div class="layer"><b>ℚ</b> 有理数 <small><MathFormula tex="\frac{1}{2}" /></small>
-    <div class="layer"><b>ℤ</b> 整数 <small>−3</small>
-      <div class="layer"><b>ℕ</b> 自然数 <small>0</small>
-        <div class="layer"><b>ℕ⁺</b> 正整数 <small>1，2，…</small></div>
+<div class="layer"><b><MathFormula tex="\mathbb{R}" /></b> 实数 <small><MathFormula tex="\sqrt{2}" />，<MathFormula tex="\pi" /></small>
+  <div class="layer"><b><MathFormula tex="\mathbb{Q}" /></b> 有理数 <small><MathFormula tex="\frac{1}{2}" /></small>
+    <div class="layer"><b><MathFormula tex="\mathbb{Z}" /></b> 整数 <small><MathFormula tex="-3" /></small>
+      <div class="layer"><b><MathFormula tex="\mathbb{N}" /></b> 自然数 <small>0</small>
+        <div class="layer"><b><MathFormula tex="\mathbb{N} ^{+}" /></b> 正整数 <small>1，2，…</small></div>
       </div>
     </div>
   </div>
 </div></div>
-<figcaption class="caption">外框包含内框。比如 −3 同时落在 ℤ、ℚ 和 ℝ 里。</figcaption></figure>
-<p class="caption"><strong>课堂例</strong>　1.2 = <MathFormula tex="\frac{6}{5}" />，0.333… = <MathFormula tex="\frac{1}{3}" />。一个有限，一个无限循环，都能写成整数之比，所以都是有理数。</p>
+<figcaption class="caption">外框包含内框。比如 <MathFormula tex="-3" /> 同时落在 <MathFormula tex="\mathbb{Z}" />、<MathFormula tex="\mathbb{Q}" /> 和 <MathFormula tex="\mathbb{R}" /> 里。</figcaption></figure>
+<p class="caption"><strong>课堂例</strong>　<MathFormula tex="1.2 = \frac{6}{5}" />，<MathFormula tex="0.333\ldots = \frac{1}{3}" />。一个有限，一个无限循环，都能写成整数之比，所以都是有理数。</p>
 <a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=125">回看有理数板书 · 02:05</a>
 </section>
 
 <section id="interval">
 <h2>区间与端点</h2>
-<p>设 a &lt; b。(a, b) 包含满足 a &lt; x &lt; b 的所有实数；[a, b] 把两个端点也算进去。[a, b) 只包含左端点，(a, b] 只包含右端点。</p>
+<p>设 <MathFormula tex="a &lt; b" />。<MathFormula tex="(a, b)" /> 包含满足 <MathFormula tex="a &lt; x &lt; b" /> 的所有实数；<MathFormula tex="[a, b]" /> 把两个端点也算进去。<MathFormula tex="[a, b)" /> 只包含左端点，<MathFormula tex="(a, b]" /> 只包含右端点。</p>
 <figure><div class="board">
-<output id="intervalText" for="left right" aria-live="polite">{{ intervalName }}　{{ left ? "[" : "(" }}1, 3{{ right ? "]" : ")" }}　⇔　1 {{ left ? "≤" : "&lt;" }} x {{ right ? "≤" : "&lt;" }} 3</output>
+<output id="intervalText" for="left right" aria-live="polite">{{ intervalName }}　<MathFormula :tex="intervalTex" /></output>
 <div class="axis" style="--lo:20%;--hi:80%" aria-hidden="true"><div class="segment"></div><span id="leftDot" :class="{ closed: left }" class="point" style="--x:20%">1</span><span id="rightDot" :class="{ closed: right }" class="point" style="--x:80%">3</span></div>
 <div class="controls"><label><input v-model="left" type="checkbox" id="left"> 包含 1</label><label><input v-model="right" type="checkbox" id="right"> 包含 3</label></div></div>
 <figcaption class="caption">● 取到端点，用方括号；○ 排除端点，用圆括号。</figcaption></figure>
-<p class="caption"><strong>课堂例</strong>　{x | 1 &lt; x &lt; 3} = (1, 3)。端点 1 和 3 都不满足严格不等式，所以两端都是空心点。</p>
+<p class="caption"><strong>课堂例</strong>　<MathFormula tex="\{x | 1 &lt; x &lt; 3\} = (1, 3)" />。端点 1 和 3 都不满足严格不等式，所以两端都是空心点。</p>
 <a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=222">回看开区间板书 · 03:42</a>
-<p>把 0 &lt; x &lt; 1 写成集合 {x | 0 &lt; x &lt; 1}，再简记为 (0, 1)。从不等式到集合再到区间，选出的都是同一段数轴。<a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=399">06:39 板书</a></p>
-<h3>从有限区间到无穷区间</h3><p>先找端点，再看方向。例如 x ≤ 2，在 2 处画实心点，向左延伸。</p><img data-plot="rays" src="../assets/plots/rays.svg" class="plot" alt="x 大于 1：从 1 空心向右。x 大于等于 2：从 2 实心向右。x 小于 0：从 0 空心向左。x 小于等于 2：从 2 实心向左。"><a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=695">回看四个例子的板书 · 11:35</a>
+<p>把 <MathFormula tex="0 &lt; x &lt; 1" /> 写成集合 <MathFormula tex="\{x | 0 &lt; x &lt; 1\}" />，再简记为 <MathFormula tex="(0, 1)" />。从不等式到集合再到区间，选出的都是同一段数轴。<a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=399">06:39 板书</a></p>
+<h3>从有限区间到无穷区间</h3><p>先找端点，再看方向。例如 <MathFormula tex="x \le 2" />，在 2 处画实心点，向左延伸。</p><img data-plot="rays" src="../assets/plots/rays.svg" class="plot" alt="x 大于 1：从 1 空心向右。x 大于等于 2：从 2 实心向右。x 小于 0：从 0 空心向左。x 小于等于 2：从 2 实心向左。"><a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=695">回看四个例子的板书 · 11:35</a>
 </section>
 
 <section id="near">
 <h2>邻域与去心邻域</h2>
-<p>给定中心 a 和半径 δ &gt; 0，|x − a| &lt; δ 的所有点构成邻域 (a − δ, a + δ)。再加上 x ≠ a，距离条件就成为 0 &lt; |x − a| &lt; δ，这叫去心邻域。</p>
-<p>取中心 a、半径 δ &gt; 0。把 |x − a| &lt; δ 拆成 −δ &lt; x − a &lt; δ，三边同时加 a，得到 a − δ &lt; x &lt; a + δ。下图取 a = 2，可拖动半径练习。</p><a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=969">回看邻域推导 · 16:09</a><figure><div class="board">
-<output id="nearText" for="radius omit" aria-live="polite">{{ omit ? "0 &lt; " : "" }}|x − 2| &lt; {{ radius }}　⇔　x ∈ {{ omit ? "(" + low + ", 2) ∪ (2, " + high + ")" : "(" + low + ", " + high + ")" }}</output>
-<div class="axis" id="nearAxis" :style="{ '--lo': (50 - 20 * radius) + '%', '--hi': (50 + 20 * radius) + '%' }" aria-hidden="true"><div class="ruler"><span>δ</span></div><div class="segment"></div><span class="point" id="low" style="--x:var(--lo)">{{ low }}</span><span class="point" :class="{ closed: !omit }" id="center" style="--x:50%">2</span><span class="point" id="high" style="--x:var(--hi)">{{ high }}</span></div>
-<div class="controls"><label>半径 δ <input v-model.number="radius" type="range" id="radius" min="0.5" max="2" step="0.5"></label><label><input v-model="omit" type="checkbox" id="omit"> 去掉中心</label></div></div>
-<figcaption class="caption">从中心向两边各走 δ，取两端之间的点；挖掉中心就是去心邻域。</figcaption></figure>
+<p>给定中心 <MathFormula tex="a" /> 和半径 <MathFormula tex="\delta &gt; 0" />，<MathFormula tex="|x - a| &lt; \delta" /> 的所有点构成邻域 <MathFormula tex="(a - \delta , a + \delta )" />。再加上 <MathFormula tex="x \ne a" />，距离条件就成为 <MathFormula tex="0 &lt; |x - a| &lt; \delta" />，这叫去心邻域。</p>
+<p>取中心 <MathFormula tex="a" />、半径 <MathFormula tex="\delta &gt; 0" />。把 <MathFormula tex="|x - a| &lt; \delta" /> 拆成 <MathFormula tex="-\delta &lt; x - a &lt; \delta" />，三边同时加 <MathFormula tex="a" />，得到 <MathFormula tex="a - \delta &lt; x &lt; a + \delta" />。下图取 <MathFormula tex="a = 2" />，可拖动半径练习。</p><a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=969">回看邻域推导 · 16:09</a><figure><div class="board">
+<output id="nearText" for="radius omit" aria-live="polite"><MathFormula :tex="nearTex" /></output>
+<div class="axis" id="nearAxis" :style="{ '--lo': (50 - 20 * radius) + '%', '--hi': (50 + 20 * radius) + '%' }" aria-hidden="true"><div class="ruler"><span><MathFormula tex="\delta" /></span></div><div class="segment"></div><span class="point" id="low" style="--x:var(--lo)"><MathFormula :tex="String(low)" /></span><span class="point" :class="{ closed: !omit }" id="center" style="--x:50%">2</span><span class="point" id="high" style="--x:var(--hi)"><MathFormula :tex="String(high)" /></span></div>
+<div class="controls"><label>半径 <MathFormula tex="\delta" /> <input v-model.number="radius" type="range" id="radius" min="0.5" max="2" step="0.5"></label><label><input v-model="omit" type="checkbox" id="omit"> 去掉中心</label></div></div>
+<figcaption class="caption">从中心向两边各走 <MathFormula tex="\delta" />，取两端之间的点；挖掉中心就是去心邻域。</figcaption></figure>
 
 </section>
 
 <section id="bounds">
 <h2>上界、下界与有界集</h2>
-<p>若存在实数 m、M，使集合 S 中每个 x 都满足 m ≤ x ≤ M，则 S 有界。m 是一个下界，M 是一个上界，二者都可以取在集合外。</p>
+<p>若存在实数 <MathFormula tex="m" />、<MathFormula tex="M" />，使集合 <MathFormula tex="S" /> 中每个 <MathFormula tex="x" /> 都满足 <MathFormula tex="m \le x \le M" />，则 <MathFormula tex="S" /> 有界。<MathFormula tex="m" /> 是一个下界，<MathFormula tex="M" /> 是一个上界，二者都可以取在集合外。</p>
 <figure><img data-plot="bounds" src="../assets/plots/bounds.svg" class="plot" alt="上图是 0 和 1 之间的开区间。下图是向左右无限延伸的离散整数点。">
-<figcaption class="caption"><strong>课堂例</strong>　(0, 1) 里的数都被 0 和 1 夹住，因此有界。整数集 ℤ 向两边无限延伸，因此无界。</figcaption></figure>
+<figcaption class="caption"><strong>课堂例</strong>　<MathFormula tex="(0, 1)" /> 里的数都被 0 和 1 夹住，因此有界。整数集 <MathFormula tex="\mathbb{Z}" /> 向两边无限延伸，因此无界。</figcaption></figure>
 <a class="replay" href="https://www.bilibili.com/video/BV193JS62EPF/?p=1&amp;t=1260">回看有界与无界板书 · 21:00</a>
-<details><summary>端点没取到，为什么也能作界？</summary><p>上界只需大于或等于集合里的每个数。所以 1 是 (0, 1) 的上界，2 也是。最大值还必须属于集合本身。</p></details>
+<details><summary>端点没取到，为什么也能作界？</summary><p>上界只需大于或等于集合里的每个数。所以 1 是 <MathFormula tex="(0, 1)" /> 的上界，2 也是。最大值还必须属于集合本身。</p></details>
 </section>
 
 <section id="programming">
 <h2>程序应用</h2>
 <h3>接口延迟分桶</h3>
-<p>一次请求耗时正好 100 ms，该进哪个桶？假设监控按 [0, 100)、[100, 300)、[300, +∞) 统计。100 属于第二个桶，300 属于第三个。每个非负耗时恰好落入一个区间，统计时不会重复或遗漏。</p>
+<p>一次请求耗时正好 100 ms，该进哪个桶？假设监控按 <MathFormula tex="[0, 100)" />、<MathFormula tex="[100, 300)" />、<MathFormula tex="[300, +\infty )" /> 统计。100 属于第二个桶，300 属于第三个。每个非负耗时恰好落入一个区间，统计时不会重复或遗漏。</p>
 <figure class="example-plot"><img src="../assets/plots/latency-buckets.svg" alt="三个延迟区间沿毫秒轴排列。100 位于第二行的实心左端，300 位于第三行的实心左端。"><figcaption>沿 100 ms 竖着看，第一行是空心，第二行是实心，所以正好 100 ms 的请求只计入第二桶。</figcaption></figure>
 <details><summary>看 Python 怎样处理端点</summary>
 <pre class="example-code"><code>def latency_bucket(ms):
